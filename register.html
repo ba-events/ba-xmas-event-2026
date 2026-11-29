@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — Jingle Bells 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --red:#c0392b; --grn:#1b5e20; --grn2:#2e7d32; --gold:#f9a825;
+    }
+    body {
+      font-family:'Inter',sans-serif;
+      background:#071a0e; color:#fff;
+      min-height:100vh; padding:0 0 60px;
+    }
+
+    /* ── HEADER ── */
+    .page-hd {
+      background:linear-gradient(150deg,#7b0000 0%,#c0392b 55%,#e53935 100%);
+      padding:28px 20px 24px; text-align:center; position:relative; overflow:hidden;
+    }
+    .page-hd::before {
+      content:'❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄';
+      position:absolute; top:8px; left:0; right:0;
+      font-size:11px; opacity:.13; white-space:nowrap; overflow:hidden; letter-spacing:10px;
+    }
+    .page-hd::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,transparent,rgba(249,168,37,.9) 25%,#f9a825 50%,rgba(249,168,37,.9) 75%,transparent);
+    }
+    .page-hd-eyebrow {
+      font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+      color:rgba(255,215,100,.85); margin-bottom:8px;
+    }
+    .page-hd-title {
+      font-family:'Mountains of Christmas',serif;
+      font-size:32px; font-weight:700; line-height:1.1;
+      text-shadow:0 2px 12px rgba(0,0,0,.4);
+    }
+    .page-hd-sub {
+      font-size:13px; color:rgba(255,255,255,.75); margin-top:6px;
+    }
+    .back-btn {
+      display:inline-flex; align-items:center; gap:7px;
+      position:absolute; top:18px; left:18px;
+      background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.22);
+      color:#fff; border-radius:10px; padding:8px 14px;
+      font-size:12px; font-weight:700; text-decoration:none;
+      transition:background .15s;
+    }
+    .back-btn:hover { background:rgba(0,0,0,.4); color:#fff; text-decoration:none; }
+
+    /* ── CONTENT ── */
+    .page-body {
+      max-width:600px; margin:0 auto; padding:32px 20px 0;
+    }
+    .section-label {
+      font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+      color:rgba(255,255,255,.4); text-align:center; margin-bottom:20px;
+    }
+
+    /* ── EVENT CARDS ── */
+    .reg-list { display:flex; flex-direction:column; gap:14px; }
+    .reg-card {
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+      border-radius:18px; padding:18px 20px;
+      display:flex; align-items:center; gap:16px;
+    }
+    .reg-card-ico { font-size:36px; line-height:1; flex-shrink:0; }
+    .reg-card-info { flex:1; min-width:0; }
+    .reg-card-name {
+      font-size:15px; font-weight:800; color:#fff; margin-bottom:3px; line-height:1.2;
+    }
+    .reg-card-note {
+      font-size:12px; color:rgba(255,255,255,.5); line-height:1.4;
+    }
+    .reg-card-btn {
+      display:inline-flex; align-items:center; gap:7px;
+      background:linear-gradient(135deg,#1b5e20,#2e7d32);
+      color:#fff; border-radius:12px; text-decoration:none;
+      padding:11px 18px; font-size:13px; font-weight:800; white-space:nowrap;
+      box-shadow:0 3px 0 rgba(0,0,0,.3), 0 5px 14px rgba(0,0,0,.18);
+      transition:transform .15s, box-shadow .15s; flex-shrink:0;
+    }
+    .reg-card-btn:hover { transform:translateY(-2px); color:#fff; text-decoration:none;
+      box-shadow:0 5px 0 rgba(0,0,0,.3), 0 10px 20px rgba(0,0,0,.2); }
+    .reg-card-btn span { transition:transform .2s; display:inline-block; }
+    .reg-card-btn:hover span { transform:translateX(4px); }
+
+    /* ── CHOIR GROUP ── */
+    .reg-group-card {
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+      border-radius:18px; overflow:hidden;
+    }
+    .reg-group-hd {
+      padding:16px 20px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; gap:14px;
+    }
+    .reg-group-hd .reg-card-ico { font-size:30px; }
+    .reg-group-hd .reg-card-name { font-size:15px; }
+    .reg-group-hd .reg-card-note { font-size:12px; }
+    .reg-group-btns {
+      padding:14px 20px 18px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .reg-sub-btn {
+      flex:1; min-width:140px;
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      background:linear-gradient(135deg,#c0392b,#e53935);
+      color:#fff; border-radius:12px; text-decoration:none;
+      padding:12px 16px; font-size:13px; font-weight:800; text-align:center;
+      box-shadow:0 3px 0 rgba(0,0,0,.3), 0 5px 14px rgba(0,0,0,.18);
+      transition:transform .15s, box-shadow .15s;
+    }
+    .reg-sub-btn:hover { transform:translateY(-2px); color:#fff; text-decoration:none;
+      box-shadow:0 5px 0 rgba(0,0,0,.3), 0 10px 20px rgba(0,0,0,.2); }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align:center; margin-top:36px;
+      font-size:12px; color:rgba(255,255,255,.3);
+      padding-top:20px; border-top:1px solid rgba(255,255,255,.08);
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-hd">
+  <a class="back-btn" href="index.html">← Back</a>
+  <p class="page-hd-eyebrow">Birla Alokya · Jingle Bells 2026</p>
+  <h1 class="page-hd-title">🎟️ Event Registrations</h1>
+  <p class="page-hd-sub">Sat &amp; Sun · 19–20 December 2026</p>
+</div>
+
+<div class="page-body">
+
+  <p class="section-label">Choose an activity to register</p>
+
+  <div class="reg-list">
+
+    <!-- Group Dance -->
+    <div class="reg-card">
+      <div class="reg-card-ico">💃</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">Christmas Group Dance</div>
+        <div class="reg-card-note">Open for all residents</div>
+      </div>
+      <a class="reg-card-btn" href="https://forms.gle/mJHgNUWbVUfTWYJf6" target="_blank" rel="noopener">
+        Register <span>→</span>
+      </a>
+    </div>
+
+    <!-- BA Teenpreneurs -->
+    <div class="reg-card">
+      <div class="reg-card-ico">💡</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">BA Teenpreneurs</div>
+        <div class="reg-card-note">Dec 13 · Teen entrepreneurship showcase</div>
+      </div>
+      <a class="reg-card-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCApkMne8sJu66HvE6lmnXSpK_OkM0o3jGCC08L1qRl1nWuQ/viewform" target="_blank" rel="noopener">
+        Register <span>→</span>
+      </a>
+    </div>
+
+    <!-- Christmas DIY for Kids -->
+    <div class="reg-card">
+      <div class="reg-card-ico">🎨</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">Christmas DIY for Kids</div>
+        <div class="reg-card-note">Dec 13 · Creative crafts workshop</div>
+      </div>
+      <a class="reg-card-btn" href="https://docs.google.com/forms/d/1irYXRlcoh2xK0za4vagy4yCTiHpZ2LTrHlVBcIAZJCg/viewform" target="_blank" rel="noopener">
+        Register <span>→</span>
+      </a>
+    </div>
+
+    <!-- Christmas Choir (grouped) -->
+    <div class="reg-group-card">
+      <div class="reg-group-hd">
+        <div class="reg-card-ico">🎶</div>
+        <div class="reg-card-info">
+          <div class="reg-card-name">Christmas Choir</div>
+          <div class="reg-card-note">Two categories — register for the right one</div>
+        </div>
+      </div>
+      <div class="reg-group-btns">
+        <a class="reg-sub-btn" href="https://forms.gle/QBxecEyvE9pQf2jf7" target="_blank" rel="noopener">
+          🎵 Kids Choir
+        </a>
+        <a class="reg-sub-btn" href="https://forms.gle/LMTuauYUAuorPgij9" target="_blank" rel="noopener">
+          🎵 Adults &amp; 10+ Choir
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="page-footer">📍 Birla Alokya, Whitefield, Bangalore &nbsp;·&nbsp; 📅 19–20 Dec 2026</p>
+
+</div>
+</body>
+</html>
