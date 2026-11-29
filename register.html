@@ -10,12 +10,18 @@
   <style>
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     :root {
-      --red:#c0392b; --grn:#1b5e20; --grn2:#2e7d32; --gold:#f9a825;
+      --red:#c0392b; --red2:#e53935; --grn:#1b5e20; --grn2:#2e7d32; --gold:#f9a825;
+      --bg:#fef8f4; --card:#fff; --text:#1f2937; --muted:#6b7280; --border:#f0dbd5;
     }
     body {
       font-family:'Inter',sans-serif;
-      background:#071a0e; color:#fff;
+      background:var(--bg); color:var(--text);
       min-height:100vh; padding:0 0 60px;
+    }
+    /* Top ribbon strip */
+    body::before {
+      content:''; display:block; height:7px;
+      background:linear-gradient(90deg,#7b0000 0%,#c0392b 30%,#e53935 70%,#7b0000 100%);
     }
 
     /* ── HEADER ── */
@@ -41,134 +47,138 @@
       font-size:32px; font-weight:700; line-height:1.1;
       text-shadow:0 2px 12px rgba(0,0,0,.4);
     }
-    .page-hd-sub {
-      font-size:13px; color:rgba(255,255,255,.75); margin-top:6px;
-    }
+    .page-hd-sub { font-size:13px; color:rgba(255,255,255,.75); margin-top:6px; }
     .back-btn {
       display:inline-flex; align-items:center; gap:7px;
       position:absolute; top:18px; left:18px;
       background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.22);
       color:#fff; border-radius:10px; padding:8px 14px;
-      font-size:12px; font-weight:700; text-decoration:none;
-      transition:background .15s;
+      font-size:12px; font-weight:700; text-decoration:none; transition:background .15s;
     }
     .back-btn:hover { background:rgba(0,0,0,.4); color:#fff; text-decoration:none; }
 
     /* ── CONTENT ── */
-    .page-body {
-      max-width:600px; margin:0 auto; padding:32px 20px 0;
-    }
+    .page-body { max-width:600px; margin:0 auto; padding:28px 20px 0; }
     .section-label {
       font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
-      color:rgba(255,255,255,.4); text-align:center; margin-bottom:6px;
+      color:var(--muted); text-align:center; margin-bottom:6px;
     }
     .section-tip {
-      font-size:12px; color:rgba(255,255,255,.35); text-align:center; margin-bottom:20px; letter-spacing:.03em;
+      font-size:12px; color:#9ca3af; text-align:center; margin-bottom:20px; letter-spacing:.03em;
     }
     .section-tip .tip-arr { display:inline-block; animation:tip-bounce 1.5s ease-in-out infinite; }
     @keyframes tip-bounce { 0%,100%{transform:translateY(0)} 55%{transform:translateY(4px)} }
 
-    /* ── EVENT CARDS ── */
-    .reg-list { display:flex; flex-direction:column; gap:14px; }
-    .reg-card {
-      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
-      border-radius:18px; padding:18px 20px;
-      display:flex; align-items:center; gap:16px;
+    /* ── DATE GROUP — ribbon band ── */
+    .reg-date-hd {
+      margin:28px -20px 14px;
+      padding:11px 24px;
+      background:linear-gradient(135deg,#c0392b 0%,#e53935 100%);
+      display:flex; align-items:center; gap:10px;
+      position:relative;
+      box-shadow:0 3px 10px rgba(192,57,43,.25);
     }
-    .reg-card-ico { font-size:36px; line-height:1; flex-shrink:0; }
+    .reg-date-hd:first-child { margin-top:0; }
+    .reg-date-hd::after {
+      content:''; position:absolute; right:0; top:0; bottom:0; width:28px;
+      background:linear-gradient(to left,rgba(0,0,0,.18),transparent);
+    }
+    .reg-date-pill {
+      font-family:'Mountains of Christmas',serif;
+      font-size:16px; font-weight:700; color:#fff;
+      text-shadow:0 1px 4px rgba(0,0,0,.2); white-space:nowrap;
+    }
+    .reg-date-line { flex:1; height:1px; background:rgba(255,255,255,.3); }
+
+    /* ── EVENT CARDS ── */
+    .reg-list { display:flex; flex-direction:column; gap:10px; }
+    .reg-card {
+      background:var(--card); border:1px solid var(--border);
+      border-left:4px solid var(--red);
+      border-radius:14px; padding:16px 18px;
+      display:flex; align-items:center; gap:14px;
+      box-shadow:0 2px 8px rgba(0,0,0,.06);
+    }
+    .reg-card-ico { font-size:32px; line-height:1; flex-shrink:0; }
     .reg-card-info { flex:1; min-width:0; }
     .reg-card-name {
-      font-size:15px; font-weight:800; color:#fff; margin-bottom:3px; line-height:1.2;
+      font-size:14.5px; font-weight:800; color:var(--text); margin-bottom:2px; line-height:1.2;
     }
-    .reg-card-note {
-      font-size:12px; color:rgba(255,255,255,.5); line-height:1.4;
-    }
+    .reg-card-note { font-size:12px; color:var(--muted); line-height:1.4; }
     .reg-card-btn {
       display:inline-flex; align-items:center; gap:7px;
-      background:linear-gradient(135deg,#1b5e20,#2e7d32);
-      color:#fff; border-radius:12px; text-decoration:none;
-      padding:11px 18px; font-size:13px; font-weight:800; white-space:nowrap;
-      box-shadow:0 3px 0 rgba(0,0,0,.3), 0 5px 14px rgba(0,0,0,.18);
+      background:linear-gradient(135deg,var(--grn),var(--grn2));
+      color:#fff; border-radius:11px; text-decoration:none;
+      padding:10px 16px; font-size:13px; font-weight:800; white-space:nowrap;
+      box-shadow:0 3px 0 rgba(0,0,0,.2), 0 4px 10px rgba(0,0,0,.1);
       transition:transform .15s, box-shadow .15s; flex-shrink:0;
     }
     .reg-card-btn:hover { transform:translateY(-2px); color:#fff; text-decoration:none;
-      box-shadow:0 5px 0 rgba(0,0,0,.3), 0 10px 20px rgba(0,0,0,.2); }
+      box-shadow:0 5px 0 rgba(0,0,0,.2), 0 8px 16px rgba(0,0,0,.12); }
     .reg-card-btn span { transition:transform .2s; display:inline-block; }
     .reg-card-btn:hover span { transform:translateX(4px); }
 
     /* ── CHOIR GROUP ── */
     .reg-group-card {
-      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
-      border-radius:18px; overflow:hidden;
+      background:var(--card); border:1px solid var(--border);
+      border-left:4px solid var(--red);
+      border-radius:14px; overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.06);
     }
     .reg-group-hd {
-      padding:16px 20px 14px;
-      border-bottom:1px solid rgba(255,255,255,.08);
+      padding:16px 18px 14px;
+      border-bottom:1px solid var(--border);
       display:flex; align-items:center; gap:14px;
     }
-    .reg-group-hd .reg-card-ico { font-size:30px; }
-    .reg-group-hd .reg-card-name { font-size:15px; }
-    .reg-group-hd .reg-card-note { font-size:12px; }
-    .reg-group-btns {
-      padding:14px 20px 18px;
-      display:flex; gap:10px; flex-wrap:wrap;
-    }
+    .reg-group-hd .reg-card-ico { font-size:28px; }
+    .reg-group-hd .reg-card-name { font-size:14.5px; color:var(--text); }
+    .reg-group-hd .reg-card-note { font-size:12px; color:var(--muted); }
+    .reg-group-btns { padding:14px 18px 16px; display:flex; gap:10px; flex-wrap:wrap; }
     .reg-sub-btn {
       flex:1; min-width:140px;
       display:flex; align-items:center; justify-content:center; gap:7px;
-      background:linear-gradient(135deg,#c0392b,#e53935);
-      color:#fff; border-radius:12px; text-decoration:none;
-      padding:12px 16px; font-size:13px; font-weight:800; text-align:center;
-      box-shadow:0 3px 0 rgba(0,0,0,.3), 0 5px 14px rgba(0,0,0,.18);
+      background:linear-gradient(135deg,var(--red),var(--red2));
+      color:#fff; border-radius:11px; text-decoration:none;
+      padding:11px 14px; font-size:13px; font-weight:800; text-align:center;
+      box-shadow:0 3px 0 rgba(0,0,0,.2), 0 4px 10px rgba(0,0,0,.1);
       transition:transform .15s, box-shadow .15s;
     }
     .reg-sub-btn:hover { transform:translateY(-2px); color:#fff; text-decoration:none;
-      box-shadow:0 5px 0 rgba(0,0,0,.3), 0 10px 20px rgba(0,0,0,.2); }
-
-    /* ── DATE GROUP HEADER ── */
-    .reg-date-hd {
-      display:flex; align-items:center; gap:12px;
-      margin:20px 0 12px;
-    }
-    .reg-date-hd:first-child { margin-top:0; }
-    .reg-date-pill {
-      display:inline-flex; align-items:center; gap:6px;
-      background:linear-gradient(135deg,#1b5e20,#2e7d32);
-      color:#fff; border-radius:99px;
-      padding:6px 16px; font-size:12px; font-weight:800; white-space:nowrap;
-    }
-    .reg-date-line { flex:1; height:1px; background:rgba(255,255,255,.12); }
+      box-shadow:0 5px 0 rgba(0,0,0,.2), 0 8px 16px rgba(0,0,0,.12); }
 
     /* ── COMING SOON CARD ── */
-    .reg-card-coming { opacity:.6; }
+    .reg-card-coming { opacity:.65; border-left-color:#9ca3af; }
     .coming-badge {
       display:inline-flex; align-items:center; gap:6px;
-      background:rgba(249,168,37,.15); border:1.5px solid rgba(249,168,37,.4);
-      color:#f9a825; border-radius:99px; padding:9px 15px;
+      background:#fef3c7; border:1.5px solid #fcd34d;
+      color:#92400e; border-radius:99px; padding:8px 14px;
       font-size:12px; font-weight:800; white-space:nowrap; flex-shrink:0;
-      letter-spacing:.02em;
     }
 
     /* ── SECTION DIVIDER ── */
     .reg-sep {
-      display:flex; align-items:center; gap:12px; margin:6px 0 2px;
+      display:flex; align-items:center; gap:12px; margin:24px 0 10px;
     }
-    .reg-sep-line { flex:1; height:1px; background:rgba(255,255,255,.1); }
+    .reg-sep-line { flex:1; height:1px; background:var(--border); }
     .reg-sep-label {
       font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
-      color:rgba(255,255,255,.3); white-space:nowrap;
+      color:var(--muted); white-space:nowrap;
     }
 
     /* ── PORTAL REDIRECT BUTTON ── */
-    .reg-card-btn-portal {
-      background:linear-gradient(135deg,#1a5276,#2471a3);
-    }
+    .reg-card-btn-portal { background:linear-gradient(135deg,#1a5276,#2471a3); }
 
     /* ── FOOTER ── */
     .page-footer {
       text-align:center; margin-top:36px;
-      font-size:12px; color:rgba(255,255,255,.3);
-      padding-top:20px; border-top:1px solid rgba(255,255,255,.08);
+      font-size:12px; color:var(--muted);
+      padding-top:18px; border-top:1px dashed var(--border);
+    }
+    /* Bottom ribbon strip */
+    .page-footer::after {
+      content:''; display:block; height:6px; margin-top:28px;
+      background:linear-gradient(90deg,#7b0000 0%,#c0392b 30%,#e53935 70%,#7b0000 100%);
+      border-radius:3px;
     }
   </style>
 </head>
