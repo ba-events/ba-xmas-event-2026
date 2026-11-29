@@ -120,6 +120,31 @@
     .reg-sub-btn:hover { transform:translateY(-2px); color:#fff; text-decoration:none;
       box-shadow:0 5px 0 rgba(0,0,0,.3), 0 10px 20px rgba(0,0,0,.2); }
 
+    /* ── COMING SOON CARD ── */
+    .reg-card-coming { opacity:.6; }
+    .coming-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(249,168,37,.15); border:1.5px solid rgba(249,168,37,.4);
+      color:#f9a825; border-radius:99px; padding:9px 15px;
+      font-size:12px; font-weight:800; white-space:nowrap; flex-shrink:0;
+      letter-spacing:.02em;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .reg-sep {
+      display:flex; align-items:center; gap:12px; margin:6px 0 2px;
+    }
+    .reg-sep-line { flex:1; height:1px; background:rgba(255,255,255,.1); }
+    .reg-sep-label {
+      font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+      color:rgba(255,255,255,.3); white-space:nowrap;
+    }
+
+    /* ── PORTAL REDIRECT BUTTON ── */
+    .reg-card-btn-portal {
+      background:linear-gradient(135deg,#1a5276,#2471a3);
+    }
+
     /* ── FOOTER ── */
     .page-footer {
       text-align:center; margin-top:36px;
@@ -196,6 +221,59 @@
           🎵 Adults &amp; 10+ Choir
         </a>
       </div>
+    </div>
+
+    <!-- Christmas Skit (coming soon) -->
+    <div class="reg-card reg-card-coming">
+      <div class="reg-card-ico">🎭</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">Christmas Skit</div>
+        <div class="reg-card-note">Registration link will be available soon</div>
+      </div>
+      <div class="coming-badge">🔔 Coming Soon</div>
+    </div>
+
+    <!-- Section divider -->
+    <div class="reg-sep">
+      <div class="reg-sep-line"></div>
+      <span class="reg-sep-label">Main Event Registrations</span>
+      <div class="reg-sep-line"></div>
+    </div>
+
+    <!-- Secret Santa Club -->
+    <div class="reg-card">
+      <div class="reg-card-ico">🎁</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">Secret Santa Club</div>
+        <div class="reg-card-note">Register your family &amp; share your child's Christmas wish</div>
+      </div>
+      <a class="reg-card-btn reg-card-btn-portal" href="index.html#tile-santa">
+        Open <span>→</span>
+      </a>
+    </div>
+
+    <!-- Deck the Homes -->
+    <div class="reg-card">
+      <div class="reg-card-ico">🏡</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">Deck The Homes</div>
+        <div class="reg-card-note">Christmas Home Décor Challenge — enter your flat</div>
+      </div>
+      <a class="reg-card-btn reg-card-btn-portal" href="index.html#tile-hdc">
+        Open <span>→</span>
+      </a>
+    </div>
+
+    <!-- Christmas Dinner -->
+    <div class="reg-card">
+      <div class="reg-card-ico">🍽️</div>
+      <div class="reg-card-info">
+        <div class="reg-card-name">Christmas Dinner</div>
+        <div class="reg-card-note">Secure your family's food coupon for the grand feast</div>
+      </div>
+      <a class="reg-card-btn reg-card-btn-portal" href="index.html#tile-dinner">
+        Open <span>→</span>
+      </a>
     </div>
 
   </div>
