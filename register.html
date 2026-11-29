@@ -60,8 +60,13 @@
     }
     .section-label {
       font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
-      color:rgba(255,255,255,.4); text-align:center; margin-bottom:20px;
+      color:rgba(255,255,255,.4); text-align:center; margin-bottom:6px;
     }
+    .section-tip {
+      font-size:12px; color:rgba(255,255,255,.35); text-align:center; margin-bottom:20px; letter-spacing:.03em;
+    }
+    .section-tip .tip-arr { display:inline-block; animation:tip-bounce 1.5s ease-in-out infinite; }
+    @keyframes tip-bounce { 0%,100%{transform:translateY(0)} 55%{transform:translateY(4px)} }
 
     /* ── EVENT CARDS ── */
     .reg-list { display:flex; flex-direction:column; gap:14px; }
@@ -165,6 +170,7 @@
 <div class="page-body">
 
   <p class="section-label">Choose an activity to register</p>
+  <p class="section-tip"><span class="tip-arr">👇</span> Tap on a card to get started</p>
 
   <div class="reg-list">
 
