@@ -213,47 +213,20 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
   font-size:12px; color:#6b7280; text-align:center; margin:20px 0 0;
   padding-top:16px; border-top:1px dashed #e9c86a; letter-spacing:.01em;
 }
-/* Registration links section */
-.prog-reg-section {
-  background:#f8faf8; border-radius:16px;
-  border:1.5px solid #d4edda;
-  padding:16px 18px 18px; margin-bottom:22px;
-}
-.prog-reg-label {
-  font-size:10.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
-  color:#6b7280; margin:0 0 12px; display:flex; align-items:center; gap:8px;
-}
-.prog-reg-label::before, .prog-reg-label::after {
-  content:''; flex:1; height:1px; background:#d4edda;
-}
-.prog-reg-grid { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:14px; }
-.prog-reg-btn {
-  display:inline-flex; align-items:center; gap:8px;
-  padding:10px 16px;
-  background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 100%);
-  color:#fff; border-radius:12px; text-decoration:none;
-  font-size:12.5px; font-weight:700; line-height:1.2;
-  box-shadow:0 3px 0 rgba(0,0,0,.22), 0 5px 12px rgba(0,0,0,.1);
+/* Registration CTA button (in programme wizard) */
+.prog-cta-wrap { margin-bottom:22px; }
+.prog-cta-btn {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  background:linear-gradient(135deg,#c0392b 0%,#e53935 100%);
+  color:#fff; border-radius:14px; text-decoration:none;
+  padding:15px 22px; font-size:14px; font-weight:800; font-family:inherit;
+  box-shadow:0 4px 0 rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.12);
   transition:transform .15s, box-shadow .15s;
 }
-.prog-reg-btn:hover {
-  transform:translateY(-2px);
-  box-shadow:0 5px 0 rgba(0,0,0,.22), 0 10px 18px rgba(0,0,0,.12);
-  color:#fff; text-decoration:none;
-}
-.prog-reg-btn-ico { font-size:17px; line-height:1; }
-.prog-reg-choir {
-  border-top:1px solid #d4edda; padding-top:12px;
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-}
-.prog-reg-choir-label {
-  font-size:12px; font-weight:800; color:#374151;
-  white-space:nowrap;
-}
-.prog-reg-choir-btns { display:flex; gap:8px; flex-wrap:wrap; }
-.prog-reg-btn-choir {
-  background:linear-gradient(135deg,#c0392b 0%,#e53935 100%);
-}
+.prog-cta-btn:hover { transform:translateY(-2px); color:#fff; text-decoration:none;
+  box-shadow:0 6px 0 rgba(0,0,0,.25), 0 12px 24px rgba(0,0,0,.14); }
+.prog-cta-btn .cta-arr { transition:transform .2s; display:inline-block; }
+.prog-cta-btn:hover .cta-arr { transform:translateX(5px); }
 /* ── LIGHTS BAR ─────────────────────────────────────────── */
 .lights-bar { background:#0b1a0d; padding:10px 0; overflow:hidden; }
 .lights-row { display:flex; gap:24px; padding:0 12px; animation:lights-run 22s linear infinite; white-space:nowrap; }
@@ -685,31 +658,11 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
         <div class="prog-act"><div class="prog-act-ico">💡</div><div class="prog-act-lbl">BA Teenpreneurs (Dec 13)</div></div>
         <div class="prog-act"><div class="prog-act-ico">🤝</div><div class="prog-act-lbl">CSR Activity</div></div>
       </div>
-      <!-- Registration links -->
-      <div class="prog-reg-section">
-        <p class="prog-reg-label">🎟 Register for Activities</p>
-        <div class="prog-reg-grid">
-          <a class="prog-reg-btn" href="https://forms.gle/mJHgNUWbVUfTWYJf6" target="_blank" rel="noopener">
-            <span class="prog-reg-btn-ico">💃</span>Christmas Group Dance
-          </a>
-          <a class="prog-reg-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCApkMne8sJu66HvE6lmnXSpK_OkM0o3jGCC08L1qRl1nWuQ/viewform" target="_blank" rel="noopener">
-            <span class="prog-reg-btn-ico">💡</span>BA Teenpreneurs
-          </a>
-          <a class="prog-reg-btn" href="https://docs.google.com/forms/d/1irYXRlcoh2xK0za4vagy4yCTiHpZ2LTrHlVBcIAZJCg/viewform" target="_blank" rel="noopener">
-            <span class="prog-reg-btn-ico">🎨</span>Christmas DIY for Kids
-          </a>
-        </div>
-        <div class="prog-reg-choir">
-          <span class="prog-reg-choir-label">🎶 Christmas Choir</span>
-          <div class="prog-reg-choir-btns">
-            <a class="prog-reg-btn prog-reg-btn-choir" href="https://forms.gle/QBxecEyvE9pQf2jf7" target="_blank" rel="noopener">
-              Kids Choir
-            </a>
-            <a class="prog-reg-btn prog-reg-btn-choir" href="https://forms.gle/LMTuauYUAuorPgij9" target="_blank" rel="noopener">
-              Adults &amp; 10+ Choir
-            </a>
-          </div>
-        </div>
+      <!-- Registration CTA -->
+      <div class="prog-cta-wrap">
+        <a class="prog-cta-btn" href="register.html">
+          🎟️ Register for X'mas Cultural / Event Activities <span class="cta-arr">→</span>
+        </a>
       </div>
       <!-- Festive day cards -->
       <div class="prog-days">
