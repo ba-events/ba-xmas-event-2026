@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Register Your Xmas Food Coupon | Jingle Bells 2026</title>
+<title>Register Your Christmas Food Coupon | Jingle Bells 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -529,7 +529,7 @@ a.hero-pill:hover {
 <div class="reg-bridge">
   <span class="reg-bridge-icon">🎟️</span>
   <div>
-    <h2 class="reg-bridge-title">Register Your Xmas Food Coupon</h2>
+    <h2 class="reg-bridge-title">Register Your Christmas Food Coupon</h2>
     <p class="reg-bridge-sub">Secure your family's spot — every registered family gets a food coupon for the feast!</p>
   </div>
 </div>
@@ -789,7 +789,7 @@ a.hero-pill:hover {
 // ── CONFIG ────────────────────────────────────────────
 const API_URL  = "https://script.google.com/macros/s/AKfycbw_Z81c3Zzn56sjKb6rneqxtdcGbina__--02VErGsvtJhfFzG6Q3yZSexVn8jFBqs/exec";
 const UPI_ID   = "YOUR_UPI_ID_HERE";
-const UPI_NAME = "2026 Xmas BA Event";
+const UPI_NAME = "2026 Christmas BA Event";
 
 // ── State ─────────────────────────────────────────────
 let formData = {};
@@ -986,7 +986,7 @@ function setupCalendarLinks() {
   const title = "Jingle Bells 2026", loc = "Birla Alokya, Whitefield, Bangalore";
   const desc  = "Jingle Bells 2026 — Community celebration with Christmas Carnival (Dec 19) and Christmas Fiesta (Dec 20). Cultural programs, carols, Santa Claus, games & food trucks.";
   document.getElementById("gcal-link").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=" + start + "/" + end + "&details=" + encodeURIComponent(desc) + "&location=" + encodeURIComponent(loc);
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BA Xmas 2026//EN","BEGIN:VEVENT","DTSTART:"+start,"DTEND:"+end,"SUMMARY:"+title,"DESCRIPTION:"+desc,"LOCATION:"+loc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BA Christmas 2026//EN","BEGIN:VEVENT","DTSTART:"+start,"DTEND:"+end,"SUMMARY:"+title,"DESCRIPTION:"+desc,"LOCATION:"+loc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   document.getElementById("ical-link").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
 }
 
