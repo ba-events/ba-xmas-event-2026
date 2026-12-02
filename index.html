@@ -588,18 +588,19 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
     <p class="hub-sec-tip"><span class="tip-arr">👇</span> Tap on a tile to get started</p>
     <div class="hub-tiles">
 
-      <!-- TILE 1: Secret Santa Club -->
-      <div class="hub-tile tile-santa" id="tile-santa" onclick="tileClick('santa')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')tileClick('santa')">
-        <div class="santa-img-wrap">
-          <img src="santa-tile.png" alt="Secret Santa"/>
+      <!-- TILE 1: Christmas Dinner -->
+      <a class="hub-tile tile-dinner" id="tile-dinner" href="home.html" onclick="return tileClickLink('dinner',event)">
+        <div class="tile-img-wrap">
+          <img src="dinner-tile.png" alt="Christmas Dinner"/>
         </div>
-        <div class="santa-content">
-          <h2 class="hub-tile-title">Join Secret Santa Club</h2>
-          <p class="hub-tile-desc">Register your family, share your little ones' Christmas wishes, and be part of a magical gift exchange this season!</p>
-          <div class="santa-count-badge" id="santa-count-badge" style="display:none">🎁 <strong id="santa-count-num">0</strong>&nbsp;Secret Friends already joined!</div>
-          <div class="hub-tile-cta">Join the Club <span>→</span></div>
+        <div class="tile-content">
+          <span class="hub-tile-badge">🎟️ Register</span>
+          <h2 class="hub-tile-title">Christmas Dinner</h2>
+          <p class="hub-tile-desc">Secure your family's food coupon and join us for the festive feast at Jingle Bells 2026!</p>
+          <div class="santa-count-badge" id="dinner-count-badge" style="display:none">🍽️ <strong id="dinner-count-num">0</strong>&nbsp;families registered!</div>
+          <div class="hub-tile-cta">Register Your Family <span>→</span></div>
         </div>
-      </div>
+      </a>
 
       <!-- TILE 2: Deck The Homes -->
       <div class="hub-tile tile-hdc" id="tile-hdc" onclick="tileClick('hdc')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')tileClick('hdc')">
@@ -615,19 +616,18 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
         </div>
       </div>
 
-      <!-- TILE 3: Christmas Dinner -->
-      <a class="hub-tile tile-dinner" id="tile-dinner" href="home.html" onclick="return tileClickLink('dinner',event)">
-        <div class="tile-img-wrap">
-          <img src="dinner-tile.png" alt="Christmas Dinner"/>
+      <!-- TILE 3: Secret Santa Club -->
+      <div class="hub-tile tile-santa" id="tile-santa" onclick="tileClick('santa')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')tileClick('santa')">
+        <div class="santa-img-wrap">
+          <img src="santa-tile.png" alt="Secret Santa"/>
         </div>
-        <div class="tile-content">
-          <span class="hub-tile-badge">🎟️ Register</span>
-          <h2 class="hub-tile-title">Christmas Dinner</h2>
-          <p class="hub-tile-desc">Secure your family's food coupon and join us for the festive feast at Jingle Bells 2026!</p>
-          <div class="santa-count-badge" id="dinner-count-badge" style="display:none">🍽️ <strong id="dinner-count-num">0</strong>&nbsp;families registered!</div>
-          <div class="hub-tile-cta">Register Your Family <span>→</span></div>
+        <div class="santa-content">
+          <h2 class="hub-tile-title">Join Secret Santa Club</h2>
+          <p class="hub-tile-desc">Register your family, share your little ones' Christmas wishes, and be part of a magical gift exchange this season!</p>
+          <div class="santa-count-badge" id="santa-count-badge" style="display:none">🎁 <strong id="santa-count-num">0</strong>&nbsp;Secret Friends already joined!</div>
+          <div class="hub-tile-cta">Join the Club <span>→</span></div>
         </div>
-      </a>
+      </div>
 
     </div>
   </div>
