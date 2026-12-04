@@ -807,8 +807,9 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
         </div>
         <div class="hdc-field">
           <label class="hdc-field-label" for="ss-codename">Secret Name (Code Name) *</label>
-          <input class="hdc-input" id="ss-codename" type="text" placeholder="e.g. SnowFlake, StarDust, Comet…"/>
-          <small style="color:var(--muted);font-size:11px;margin-top:4px;display:block;">A fun nickname your child picks — used to label their gift on exchange day.</small>
+          <input class="hdc-input" id="ss-codename" type="text" placeholder="e.g. SnowFlake, StarDust, Comet…" oninput="checkCodename(this.value)"/>
+          <div id="ss-codename-status" style="font-size:12px;font-weight:600;margin-top:5px;min-height:18px;"></div>
+          <small style="color:var(--muted);font-size:11px;margin-top:2px;display:block;">A fun nickname your child picks — used to label their gift on exchange day.</small>
         </div>
         <div class="hdc-field">
           <label class="hdc-field-label" for="ss-kidage">Child's Age *</label>
@@ -1495,6 +1496,31 @@ function santaNext() {
   santaGoTo(2);
 }
 function santaBack() { santaGoTo(1); }
+let codenameTimer = null;
+let codenameOK    = null;
+function checkCodename(val) {
+  const status = document.getElementById("ss-codename-status");
+  clearTimeout(codenameTimer);
+  codenameOK = null;
+  const v = val.trim();
+  if (!v) { status.textContent = ""; return; }
+  status.style.color = "#9ca3af";
+  status.textContent = "Checking…";
+  codenameTimer = setTimeout(() => {
+    jsonp({ action: "checksantaname", codename: v }, { silent: true }).then(data => {
+      if (!data) { status.textContent = ""; codenameOK = null; return; }
+      if (data.available) {
+        codenameOK = true;
+        status.style.color = "#2e7d32";
+        status.textContent = "✓ \"" + v + "\" is available!";
+      } else {
+        codenameOK = false;
+        status.style.color = "#c62828";
+        status.textContent = "✗ \"" + v + "\" is already taken — choose a different name";
+      }
+    });
+  }, 600);
+}
 async function santaSubmit() {
   const kidname     = document.getElementById("ss-kidname").value.trim();
   const codename    = document.getElementById("ss-codename").value.trim();
@@ -1503,6 +1529,11 @@ async function santaSubmit() {
   const description = document.getElementById("ss-description").value.trim();
   if (!kidname)  { ssShake("ss-kidname");  return; }
   if (!codename) { ssShake("ss-codename"); return; }
+  if (codenameOK === false) {
+    ssShake("ss-codename");
+    document.getElementById("ss-codename-status").textContent = "✗ This Secret Name is already taken — please choose a different one";
+    return;
+  }
   if (!kidage)   { ssShake("ss-kidage");   return; }
   if (!wish)     { ssShake("ss-wish");     return; }
   const btn = document.getElementById("ss-submit-btn");
@@ -1524,6 +1555,8 @@ async function santaSubmit() {
     btn.disabled = false; btn.textContent = "🎁 Register this Child";
     santaGoTo(3);
     ["ss-kidname","ss-codename","ss-kidage","ss-wish","ss-description"].forEach(id => { document.getElementById(id).value = ""; });
+    document.getElementById("ss-codename-status").textContent = "";
+    codenameOK = null;
   } else {
     toast((data && data.message) || "Registration failed — please try again");
     btn.disabled = false; btn.textContent = "🎁 Register this Child";
