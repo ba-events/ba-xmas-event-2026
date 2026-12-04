@@ -756,7 +756,8 @@ function updateStats(s) {
   const approvedKids   = approvedRows.reduce((sum,r) => sum+(Number(r.kids)||0), 0);
   set("s-people",     approvedAdults + approvedKids);
   set("s-appr-split", approvedAdults + " adults · " + approvedKids + " kids");
-  const approvedAmount = approvedRows.reduce((sum,r) => sum + (Number(r.adults)||0)*600 + (Number(r.kids)||0)*400, 0);
+  const parseAmt = r => { const m = String(r.payUrl||"").match(/₹([\d,]+)/); return m ? parseInt(m[1].replace(/,/g,""),10) : 0; };
+  const approvedAmount = approvedRows.reduce((sum,r) => sum + parseAmt(r), 0);
   set("sa-amount", "₹" + approvedAmount.toLocaleString("en-IN"));
   set("sc-in",     (c.CHECKED_IN||0) + (c.PARTIAL||0));
   set("sc-rem",    c.APPROVED   || 0);
