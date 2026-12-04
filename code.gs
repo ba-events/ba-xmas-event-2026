@@ -55,6 +55,7 @@ function doGet(e) {
   else if (action === "experiences") result = getExperienceList();
   else if (action === "getticket")      result = getTicket(e.parameter.phone, e.parameter.flat);
   else if (action === "hdcsubmit")      result = submitHomeDecorEntry(e.parameter);
+  else if (action === "checksantaname") result = checkSantaName(e.parameter.codename);
   else if (action === "santaregister")  result = submitSantaRegistration(e.parameter);
   else if (action === "santacount")     result = getSantaCount();
   else if (action === "hdccount")       result = getHDCCount();
@@ -637,6 +638,22 @@ function getDinnerCount() {
 }
 
 
+function checkSantaName(codename) {
+  if (!codename) return { ok: false, message: "No name provided" };
+  try {
+    const ss    = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("SantaWishes");
+    if (!sheet || sheet.getLastRow() < 2) return { ok: true, available: true };
+    const rows = sheet.getDataRange().getValues().slice(1);
+    const name = codename.trim().toLowerCase();
+    const taken = rows.some(r => String(r[5] || "").trim().toLowerCase() === name);
+    return { ok: true, available: !taken };
+  } catch(e) {
+    return { ok: true, available: true };
+  }
+}
+
+
 function submitSantaRegistration(p) {
   const parentname  = clean(p.parentname  || "");
   const unit        = normalizeFlat(p.unit || "");
@@ -661,6 +678,12 @@ function submitSantaRegistration(p) {
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(["Timestamp", "Parent Name", "Unit #", "Phone", "Child Name", "Secret Name", "Age", "Wish", "Details"]);
       sheet.setFrozenRows(1);
+    }
+    if (sheet.getLastRow() >= 2) {
+      const rows = sheet.getDataRange().getValues().slice(1);
+      if (rows.some(r => String(r[5] || "").trim().toLowerCase() === codename.trim().toLowerCase())) {
+        return { ok: false, message: "Secret Name '" + codename + "' is already taken — please choose a different one" };
+      }
     }
     sheet.appendRow([new Date(), parentname, unit, phone, kidname, codename, kidage, wish, description]);
   } catch(e) {
