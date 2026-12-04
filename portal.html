@@ -973,7 +973,7 @@ async function approve(rowNum) {
   document.getElementById("m-sub").textContent  = data.name + " · Unit " + data.flat;
   document.getElementById("m-qr").src           = data.qrUrl;
   document.getElementById("m-tid").textContent  = data.ticketId;
-  document.getElementById("m-wa").href          = data.waUrl;
+  document.getElementById("m-wa").href          = buildWaUrl(data);
   document.getElementById("modal").style.display = "flex";
   loadAll();
 }

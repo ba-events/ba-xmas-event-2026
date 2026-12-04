@@ -168,9 +168,7 @@ function approveRow(rowNum) {
     const ticketId = String(sheet.getRange(rowNum, CFG.C_TICKET_ID).getValue() || "");
     const qrUrl    = String(sheet.getRange(rowNum, CFG.C_QR_URL).getValue() || "");
     if (!ticketId) return { ok: false, message: "No ticket found for this registration" };
-    const waMsg = buildWaMessage(name, flat, adults, kids, ticketId, qrUrl);
-    const waUrl = "https://wa.me/" + internationalPhone(phone) + "?text=" + encodeURIComponent(waMsg);
-    return { ok: true, ticketId, qrUrl, name, flat, phone, waUrl };
+    return { ok: true, ticketId, qrUrl, name, flat, phone, adults, kids };
   }
 
   const ticketId = generateUniqueTicketId(sheet);
@@ -188,7 +186,7 @@ function approveRow(rowNum) {
 
   if (email) sendTicketEmail(email, name, flat, adults, kids, ticketId, qrUrl);
   clearListCache();
-  return { ok: true, ticketId, qrUrl, name, flat, phone, waUrl };
+  return { ok: true, ticketId, qrUrl, name, flat, phone, adults, kids };
 }
 
 function registerAttendee(p) {
