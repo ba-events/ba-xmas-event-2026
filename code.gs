@@ -198,8 +198,16 @@ function registerAttendee(p) {
   const adults = parseInt(p.adults || "1", 10) || 1;
   const kids   = parseInt(p.kids   || "0", 10) || 0;
   const utr    = clean(p.utr    || "");
-  const experiences = clean(p.experiences || "");
-  const amount = (adults * 600) + (kids * 400);
+  const experiences  = clean(p.experiences  || "");
+  const adults_meal  = clean(p.adults_meal  || "nonveg").toLowerCase();
+  const kids_meal    = clean(p.kids_meal    || "nonveg").toLowerCase();
+
+  const adults_price = adults_meal === "veg" ? 700 : 850;
+  const kids_price   = kids_meal   === "veg" ? 450 : 600;
+  const amount = (adults * adults_price) + (kids * kids_price);
+
+  const meal_info = "meal_adults:" + adults_meal + ",meal_kids:" + kids_meal;
+  const exp_full  = meal_info + (experiences ? "," + experiences : "");
 
   if (!name)  return { ok: false, message: "Name is required" };
   if (!flat)  return { ok: false, message: "Unit number is required" };

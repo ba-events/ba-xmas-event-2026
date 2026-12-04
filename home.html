@@ -864,6 +864,21 @@ function adjustCount(id, delta) {
   const val = Math.min(20, Math.max(min, (parseInt(el.value) || min) + delta));
   el.value  = val;
   document.getElementById(id + "-lbl").textContent = val;
+  if (id === "inp-kids") {
+    const show = val > 0;
+    document.getElementById("meal-tog-kids").style.display   = show ? "" : "none";
+    document.getElementById("meal-kids-price").style.display = show ? "" : "none";
+  }
+  calcAmount();
+}
+
+// ── Meal toggle ───────────────────────────────────────
+function setMeal(type, choice) {
+  meals[type] = choice;
+  const isNv = choice === 'nonveg';
+  document.getElementById('meal-'+type+'-nv').className = 'meal-btn' + (isNv  ? ' nv-active' : '');
+  document.getElementById('meal-'+type+'-vg').className = 'meal-btn' + (!isNv ? ' vg-active' : '');
+  document.getElementById('meal-'+type+'-price').textContent = '₹' + PRICES[type][choice] + ' / person';
   calcAmount();
 }
 
@@ -871,10 +886,12 @@ function adjustCount(id, delta) {
 function calcAmount() {
   const adults = Math.max(0, parseInt(document.getElementById("inp-adults").value) || 0);
   const kids   = Math.max(0, parseInt(document.getElementById("inp-kids").value)   || 0);
-  const total  = (adults * 800) + (kids * 500);
+  const adultP = PRICES.adults[meals.adults];
+  const kidsP  = PRICES.kids[meals.kids];
+  const total  = (adults * adultP) + (kids * kidsP);
   let bd = "";
-  if (adults > 0) bd += adults + " adult" + (adults > 1 ? "s" : "") + " × ₹800";
-  if (kids   > 0) bd += (bd ? "  +  " : "") + kids + " kid" + (kids > 1 ? "s" : "") + " × ₹500";
+  if (adults > 0) bd += adults + " adult" + (adults > 1 ? "s" : "") + " × ₹" + adultP + " (" + (meals.adults === 'veg' ? 'Veg' : 'Non-Veg') + ")";
+  if (kids   > 0) bd += (bd ? "  +  " : "") + kids + " kid" + (kids > 1 ? "s" : "") + " × ₹" + kidsP + " (" + (meals.kids === 'veg' ? 'Veg' : 'Non-Veg') + ")";
   if (!bd) bd = "—";
   document.getElementById("amt-breakdown").textContent = bd;
   document.getElementById("amt-total").textContent     = "₹" + total;
@@ -885,7 +902,7 @@ function calcAmount() {
 function generateQR() {
   const adults = parseInt(document.getElementById("inp-adults").value) || 1;
   const kids   = parseInt(document.getElementById("inp-kids").value)   || 0;
-  const total  = (adults * 800) + (kids * 500);
+  const total  = (adults * PRICES.adults[meals.adults]) + (kids * PRICES.kids[meals.kids]);
   const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
   document.getElementById("upi-qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiStr) + "&ecc=M";
   document.getElementById("upi-id-text").textContent = UPI_ID;
@@ -926,9 +943,11 @@ function goToPayment() {
   formData = {
     name, flat: normalizeFlat(flat), phone, email: email || "",
     adults: parseInt(document.getElementById("inp-adults").value) || 1,
-    kids:   parseInt(document.getElementById("inp-kids").value)   || 0
+    kids:   parseInt(document.getElementById("inp-kids").value)   || 0,
+    adults_meal: meals.adults,
+    kids_meal:   meals.kids
   };
-  formData.amount = (formData.adults * 800) + (formData.kids * 500);
+  formData.amount = (formData.adults * PRICES.adults[formData.adults_meal]) + (formData.kids * PRICES.kids[formData.kids_meal]);
   generateQR();
   showPanel(2);
 }
@@ -963,11 +982,11 @@ async function submitRegistration() {
   const btn = document.getElementById("submit-btn");
   btn.innerHTML = '<span class="spin"></span> Submitting…'; btn.disabled = true;
   await new Promise(r => setTimeout(r, Math.random() * 2000));
-  let data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, utr, experiences});
+  let data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, adults_meal:formData.adults_meal, kids_meal:formData.kids_meal, utr, experiences});
   if (data === null) {
     toast("Retrying…");
     await new Promise(r => setTimeout(r, 2000 + Math.random() * 2000));
-    data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, utr, experiences});
+    data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, adults_meal:formData.adults_meal, kids_meal:formData.kids_meal, utr, experiences});
   }
   btn.innerHTML = "🎄 Submit Registration"; btn.disabled = false;
   if (!data) return;
@@ -977,11 +996,14 @@ async function submitRegistration() {
 
 function handleSuccess(data) {
   const first = (data.name || formData.name || "").split(" ")[0];
+  const adultMeal = data.adults_meal || formData.adults_meal || 'nonveg';
+  const kidsMeal  = data.kids_meal   || formData.kids_meal   || 'nonveg';
+  const mealLabel = m => m === 'veg' ? '🥗 Veg' : '🥩 Non-Veg';
   document.getElementById("conf-name").textContent        = "Welcome, " + first + "! 🎄";
   document.getElementById("conf-name-ticket").textContent = first + " Family";
   document.getElementById("conf-flat").textContent        = data.flat;
-  document.getElementById("conf-adults").textContent      = data.adults;
-  document.getElementById("conf-kids").textContent        = data.kids;
+  document.getElementById("conf-adults").textContent      = data.adults + " × " + mealLabel(adultMeal);
+  document.getElementById("conf-kids").textContent        = data.kids > 0 ? (data.kids + " × " + mealLabel(kidsMeal)) : "—";
   document.getElementById("conf-amount").textContent      = "₹" + data.amount;
   if (data.ticketId) {
     document.getElementById("conf-ticket").textContent       = data.ticketId;
