@@ -654,7 +654,7 @@ tr:hover td { background: var(--brand-bg); }
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 // ── Config ────────────────────────────────────────────────
-let API = localStorage.getItem("evt_api") || "https://script.google.com/macros/s/AKfycbw_Z81c3Zzn56sjKb6rneqxtdcGbina__--02VErGsvtJhfFzG6Q3yZSexVn8jFBqs/exec";
+const API = "https://script.google.com/macros/s/AKfycbw_Z81c3Zzn56sjKb6rneqxtdcGbina__--02VErGsvtJhfFzG6Q3yZSexVn8jFBqs/exec";
 let PIN = localStorage.getItem("evt_pin") || "";  // admin PIN, prompted on first approve/reject
 let SCANNER_PIN = localStorage.getItem("scanner_pin") || "";
 
@@ -669,29 +669,16 @@ let recentLogs = [];
 // ── Init ──────────────────────────────────────────────────
 addEventListener("DOMContentLoaded", () => {
   tick(); setInterval(tick, 1000);
-  if (API) {
-    document.getElementById("cfg-url").value = API;
-    document.getElementById("cfg-wrap").style.display = "none";
-    loadAll();
-    setInterval(loadAll, 15000);
-  }  document.getElementById("pin-input").addEventListener("keydown", e => { if (e.key === "Enter") verifyPin(); });
+  document.getElementById("cfg-wrap").style.display = "none";
+  loadAll();
+  setInterval(loadAll, 15000);
+  document.getElementById("pin-input").addEventListener("keydown", e => { if (e.key === "Enter") verifyPin(); });
   document.getElementById("manual").addEventListener("keydown",    e => { if (e.key === "Enter") manualScan(); });
 });
 
 function tick() {
   document.getElementById("clk").textContent =
     new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit", second:"2-digit" });
-}
-
-function saveConfig() {
-  const url = document.getElementById("cfg-url").value.trim();
-  if (!url.startsWith("http")) { toast("Paste a valid URL"); return; }
-  API = url;
-  localStorage.setItem("evt_api", API);
-  document.getElementById("cfg-wrap").style.display = "none";
-  toast("Connected!");
-  loadAll();
-  setInterval(loadAll, 15000);
 }
 
 function requirePin() {
