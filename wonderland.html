@@ -24,6 +24,11 @@ body{font-family:'Inter',sans-serif;background:#051209;overflow-x:hidden}
 .nav-cta.red{background:linear-gradient(135deg,#b71c1c,#c62828);color:#fff!important}
 .nav-cta.grn{background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff!important}
 .nav-ham{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px 8px}
+.nav-back{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.9);text-decoration:none;
+  font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:6px 11px;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.nav-back:hover{background:rgba(255,255,255,.22);color:#fff;text-decoration:none;transform:translateX(-2px)}
+.nav-back .back-arrow{font-size:14px;line-height:1}
 @media(max-width:640px){
   .nav-links{display:none;position:fixed;top:52px;left:0;right:0;background:rgba(6,6,32,.97);
     flex-direction:column;padding:14px;gap:4px;z-index:99;border-bottom:1px solid rgba(253,216,53,.2)}
@@ -223,10 +228,10 @@ body{font-family:'Inter',sans-serif;background:#051209;overflow-x:hidden}
 <body>
 
 <nav class="nav">
+  <a href="index.html" class="nav-back"><span class="back-arrow">←</span> Home</a>
   <div class="nav-brand">🎄 Jingle Bells 2026</div>
   <button class="nav-ham" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
   <div class="nav-links">
-    <a href="index.html">← Back to Home</a>
     <a href="#carnival" class="nav-cta red">🎪 Christmas Carnival</a>
     <a href="#fiesta" class="nav-cta grn">🎉 Christmas Fiesta</a>
   </div>
