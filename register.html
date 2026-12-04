@@ -49,13 +49,15 @@
     }
     .page-hd-sub { font-size:13px; color:rgba(255,255,255,.75); margin-top:6px; }
     .back-btn {
-      display:inline-flex; align-items:center; gap:7px;
+      display:inline-flex; align-items:center; gap:6px;
       position:absolute; top:18px; left:18px;
-      background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.22);
+      background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.3);
       color:#fff; border-radius:10px; padding:8px 14px;
-      font-size:12px; font-weight:700; text-decoration:none; transition:background .15s;
+      font-size:12px; font-weight:700; text-decoration:none; transition:all .15s;
+      box-shadow:0 2px 8px rgba(0,0,0,.2);
     }
-    .back-btn:hover { background:rgba(0,0,0,.4); color:#fff; text-decoration:none; }
+    .back-btn:hover { background:rgba(0,0,0,.45); color:#fff; text-decoration:none; transform:translateX(-2px); }
+    .back-btn .back-arrow { font-size:15px; line-height:1; }
 
     /* ── CONTENT ── */
     .page-body { max-width:600px; margin:0 auto; padding:28px 20px 0; }
@@ -186,7 +188,7 @@
 <body>
 
 <div class="page-hd">
-  <a class="back-btn" href="index.html">🏠 Back</a>
+  <a class="back-btn" href="index.html"><span class="back-arrow">←</span> 🏠 Home</a>
   <p class="page-hd-eyebrow">Birla Alokya · Jingle Bells 2026</p>
   <h1 class="page-hd-title" style="color:#fff;">🎟️ Christmas Event Registrations</h1>
   <p class="page-hd-sub">Sat &amp; Sun · 19–20 December 2026</p>

@@ -347,6 +347,7 @@ a.hero-pill:hover {
 .btn-grn:active  { transform:translateY(1px); }
 .btn-ghost { background:#fff; color:var(--muted); border:1.5px solid var(--border); margin-top:10px; font-size:14px; font-weight:600; box-shadow:none; }
 .btn-ghost:hover { background:#f9fafb; }
+.btn-ghost .back-arrow { font-size:16px; color:var(--red); font-weight:900; line-height:1; }
 .spin { width:16px; height:16px; border:2.5px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 
@@ -738,7 +739,7 @@ a.hero-pill:hover {
               <div class="err">Please enter your transaction reference number</div>
             </div>
             <button class="btn btn-grn" id="submit-btn" onclick="submitRegistration()">🎄 Submit Registration</button>
-            <button class="btn btn-ghost" onclick="goBack()">← Back</button>
+            <button class="btn btn-ghost" onclick="goBack()"><span class="back-arrow">←</span> Back</button>
           </div>
         </div>
 
