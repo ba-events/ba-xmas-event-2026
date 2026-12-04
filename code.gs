@@ -508,17 +508,20 @@ function getTicket(phone, flat) {
     return { ok: false, message: "No approved tickets found" };
   }
 
-  const tickets = matches.map(r => ({
-    ok:       true,
-    name:     r.name,
-    flat:     r.flat,
-    adults:   r.adults,
-    kids:     r.kids,
-    amount:   (r.adults * 600) + (r.kids * 400),
-    ticketId: r.ticketId,
-    qrUrl:    r.qrUrl,
-    status:   r.status,
-  }));
+  const tickets = matches.map(r => {
+    const amtMatch = String(r.payUrl || "").match(/₹(\d+)/);
+    return {
+      ok:       true,
+      name:     r.name,
+      flat:     r.flat,
+      adults:   r.adults,
+      kids:     r.kids,
+      amount:   amtMatch ? parseInt(amtMatch[1], 10) : 0,
+      ticketId: r.ticketId,
+      qrUrl:    r.qrUrl,
+      status:   r.status,
+    };
+  });
 
   return { ok: true, tickets };
 }
