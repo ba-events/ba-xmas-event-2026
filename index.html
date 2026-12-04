@@ -755,7 +755,8 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
 
       <!-- Pane 0: How it works + T&C -->
       <div class="ss-pane active" id="ss-pane-0">
-        <div class="hdc-tnc-box" style="max-height:300px;margin:0 0 14px;">
+        <div class="tnc-wrap">
+        <div class="hdc-tnc-box" style="max-height:300px;margin:0;">
           <h2>🎅 How Secret Santa Works</h2>
           <h4>1. Register</h4>
           <p>Register each child with their Christmas wish and a unique <strong>Secret Name (Code Name)</strong> they choose themselves.</p>
@@ -774,6 +775,8 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
           <h4>8. Meet Your Santa</h4>
           <p>After exchanging gifts, children and their secret friend will pose for a picture!</p>
           <p style="margin-top:10px;padding-top:8px;border-top:1px solid #c8e6c9;color:var(--grn);font-weight:700;">🎄 You know your Secret Friend's wish and Secret Name, but not who they are. Keep your identity secret until the big reveal!</p>
+        </div>
+        <div class="tnc-scroll-hint" id="ss-scroll-hint"><span class="tnc-scroll-text">scroll to read</span><span class="tnc-scroll-arrow">▼</span></div>
         </div>
         <label class="hdc-tnc-accept">
           <input type="checkbox" id="ss-tnc-check" onchange="document.getElementById('ss-tnc-btn').disabled=!this.checked"/>
@@ -871,6 +874,7 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
 
       <!-- Pane 0: Terms & Conditions -->
       <div class="hdc-pane active" id="hdc-pane-0">
+        <div class="tnc-wrap">
         <div class="hdc-tnc-box" id="hdc-tnc-scroll">
           <h2>🎄 JINGLE BELLS 2026<br>HOME DECOR CONTEST 🎄</h2>
           <p>✨ Let your home sparkle with the magic of Christmas! Get creative, decorate your spaces and showcase your Christmas spirit!</p>
@@ -910,6 +914,8 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
           </ul>
 
           <p style="text-align:center;font-weight:800;color:var(--grn);margin-top:10px">🎅 Decorate. Capture. Submit. Celebrate!<br>Let's make Birla Alokya shine bright this Christmas! 🌟</p>
+        </div>
+        <div class="tnc-scroll-hint" id="hdc-scroll-hint"><span class="tnc-scroll-text">scroll to read</span><span class="tnc-scroll-arrow">▼</span></div>
         </div>
         <label class="hdc-tnc-accept">
           <input type="checkbox" id="hdc-tnc-check" onchange="document.getElementById('hdc-tnc-btn').disabled=!this.checked"/>
@@ -1287,6 +1293,11 @@ addEventListener("DOMContentLoaded", () => {
   buildLights();
   buildSnow();
   updateCountdown();
+  document.querySelectorAll('.hdc-tnc-box').forEach(box => {
+    const hint = box.parentElement.querySelector('.tnc-scroll-hint');
+    if (!hint) return;
+    box.addEventListener('scroll', () => { if (box.scrollTop > 10) hint.classList.add('hidden'); }, {passive:true});
+  });
   setInterval(updateCountdown, 1000);
   loadSantaCount();
   loadHDCCount();
