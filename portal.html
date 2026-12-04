@@ -991,7 +991,7 @@ function buildWaUrl(r) {
   const phone = String(r.phone || "").replace(/\D/g, "");
   const intl  = phone.length === 10 ? "91" + phone : phone;
   const msg   = `Hi ${r.name} 👋\n\nThank you for registering for *BA Christmas 2026*! 🎄\n\nYour family is officially part of *Jingle Bells 2026* 🎉\n\n📍 Birla Alokya, Whitefield, Bangalore\n📅 Sat & Sun, 19–20 Dec 2026\n\n👥 Adults: ${r.adults}  |  Kids: ${r.kids}\n🏠 Villament: ${r.flat}\n🎟 Ticket ID: *${r.ticketId}*\n\n🎁 *This ticket is your Food Coupon!*\nShow the QR code or Ticket ID at the food counter to be served.\n\n📲 Your QR code (screenshot & keep handy):\n${r.qrUrl}\n\n🎅 *Merry Christmas!* 🎅\nWishing your family joy, togetherness and a wonderful Christmas!\n\nSee you on 19 Dec 🎊`;
-  return "https://wa.me/" + intl + "?text=" + encodeURIComponent(msg);
+  return "https://api.whatsapp.com/send?phone=" + intl + "&text=" + encodeURIComponent(msg);
 }
 
 function openWhatsApp(url) {
