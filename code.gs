@@ -220,7 +220,9 @@ function registerAttendee(p) {
     // Idempotency: if this UTR was already registered, return existing data — no new row
     const rows = sheet.getDataRange().getValues().slice(1);
     for (const row of rows) {
-      if (String(row[CFG.C_PAY_URL - 1]).includes(utr)) {
+      const payUrl   = String(row[CFG.C_PAY_URL - 1]);
+      const utrMatch = payUrl.match(/UTR:\s*([^\s|]+)/);
+      if (utrMatch && utrMatch[1] === utr) {
         return { ok: true, name: String(row[CFG.C_NAME - 1]), flat: String(row[CFG.C_FLAT - 1]),
                  adults: Number(row[CFG.C_ADULTS - 1]), kids: Number(row[CFG.C_KIDS - 1]),
                  amount, email };
