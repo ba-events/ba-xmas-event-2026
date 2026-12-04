@@ -230,7 +230,7 @@ function registerAttendee(p) {
 
     sheet.appendRow([
       new Date(), name, flat, phone, adults, kids,
-      "UTR: " + utr + " | ₹" + amount, email, "", "PENDING", "", "", "", 0, adults + kids, experiences,
+      "UTR: " + utr + " | ₹" + amount, email, "", "PENDING", "", "", "", 0, adults + kids, exp_full,
     ]);
     SpreadsheetApp.flush();
     clearListCache();
@@ -239,7 +239,7 @@ function registerAttendee(p) {
     return { ok: false, message: "Server error — please try again" };
   }
 
-  return { ok: true, name, flat, adults, kids, amount, email };
+  return { ok: true, name, flat, adults, kids, amount, email, adults_meal, kids_meal };
 }
 
 
