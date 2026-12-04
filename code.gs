@@ -630,6 +630,7 @@ function getDinnerCount() {
 
 
 function submitSantaRegistration(p) {
+  const parentname  = clean(p.parentname  || "");
   const unit        = normalizeFlat(p.unit || "");
   const phone       = clean(p.phone       || "").replace(/\D/g, "");
   const kidname     = clean(p.kidname     || "");
