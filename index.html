@@ -437,6 +437,13 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
 .hdc-tnc-box::-webkit-scrollbar { width:6px; }
 .hdc-tnc-box::-webkit-scrollbar-track { background:#e8f5e9; border-radius:3px; }
 .hdc-tnc-box::-webkit-scrollbar-thumb { background:#66bb6a; border-radius:3px; }
+.tnc-wrap { position:relative; margin-bottom:16px; }
+.tnc-wrap .hdc-tnc-box { margin-bottom:0; }
+.tnc-scroll-hint { position:absolute; bottom:0; left:0; right:6px; height:60px; background:linear-gradient(to bottom,transparent 0%,#f8faf8 65%); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:6px; pointer-events:none; border-radius:0 0 14px 14px; transition:opacity .4s ease; }
+.tnc-scroll-hint.hidden { opacity:0; }
+.tnc-scroll-text { font-size:10px; font-weight:800; color:#43a047; letter-spacing:.12em; text-transform:uppercase; margin-bottom:1px; }
+.tnc-scroll-arrow { font-size:18px; color:#43a047; animation:hint-bounce .9s ease-in-out infinite; }
+@keyframes hint-bounce { 0%,100%{transform:translateY(0)} 55%{transform:translateY(6px)} }
 .hdc-tnc-box h2 { font-size:15px; font-weight:900; color:var(--grn); text-align:center; margin:0 0 12px; line-height:1.4; }
 .hdc-tnc-box h4 { font-size:13px; font-weight:800; color:var(--grn); margin:16px 0 5px; }
 .hdc-tnc-box h4:first-of-type { margin-top:6px; }
