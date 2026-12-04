@@ -433,7 +433,10 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
 .hdc-step-seg.done { background:var(--grn2); }
 .hdc-step-seg.cur  { background:var(--gold); }
 .hdc-pane { display:none; }
-.hdc-tnc-box { max-height:320px; overflow-y:auto; background:#f8faf8; border:1.5px solid #c8e6c9; border-radius:14px; padding:18px 20px; font-size:13px; color:#374151; line-height:1.8; margin-bottom:16px; scroll-behavior:smooth; }
+.hdc-tnc-box { max-height:320px; overflow-y:scroll; background:#f8faf8; border:1.5px solid #c8e6c9; border-radius:14px; padding:18px 20px 18px 16px; font-size:13px; color:#374151; line-height:1.8; margin-bottom:16px; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:#66bb6a #e8f5e9; }
+.hdc-tnc-box::-webkit-scrollbar { width:6px; }
+.hdc-tnc-box::-webkit-scrollbar-track { background:#e8f5e9; border-radius:3px; }
+.hdc-tnc-box::-webkit-scrollbar-thumb { background:#66bb6a; border-radius:3px; }
 .hdc-tnc-box h2 { font-size:15px; font-weight:900; color:var(--grn); text-align:center; margin:0 0 12px; line-height:1.4; }
 .hdc-tnc-box h4 { font-size:13px; font-weight:800; color:var(--grn); margin:16px 0 5px; }
 .hdc-tnc-box h4:first-of-type { margin-top:6px; }
