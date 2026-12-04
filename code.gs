@@ -34,7 +34,7 @@ const CFG = {
   C_REMAINING:   15,  // number still to arrive
   C_EXPERIENCES: 16,  // comma-separated experience choices from registration form
 
-  WA_TEMPLATE: `Hi {NAME} 👋\n\nThank you for registering for *{EVENT_NAME}*! 🎄\n\nYour family is officially part of *BA Christmas 2026* 🎉\n\n📍 {EVENT_VENUE}\n📅 {EVENT_DATE}\n\n👥 Adults: {ADULTS}  |  Kids: {KIDS}\n🏠 Villament: {FLAT}\n🎟 Ticket ID: *{TICKET_ID}*\n\n🎁 *This ticket is your Food Coupon!*\nShow the QR code or Ticket ID at the food counter to be served.\n\n📲 Your QR code (screenshot & keep handy):\n{QR_URL}\n\n🎅 *Merry Christmas!* 🎅\nWishing your family joy, togetherness and a wonderful Christmas!\n\nSee you on 19 Dec 🎊`,
+  WA_TEMPLATE: `Hi {NAME} 👋\n\nThank you for registering for *{EVENT_NAME}*! 🎄\n\nYour family is officially part of *BA Christmas 2026* 🎉\n\n📍 {EVENT_VENUE}\n📅 {EVENT_DATE}\n\n👥 Adults: {ADULTS}  |  Kids: {KIDS}\n🏠 Villament: {FLAT}\n🎟 Ticket ID: *{TICKET_ID}*\n\n🎁 *This ticket is your Food Coupon!*\nShow the QR code or Ticket ID at the food counter to be served.\n\n📲 Your QR code (screenshot & keep handy):\n{QR_URL}\n\n🎅 *Merry Christmas!* 🎅\nWishing your family joy, togetherness and a wonderful Christmas!\n\nSee you on the evening of 20 Dec 🎊`,
 };
 // ─────────────────────────────────────────────────────────
 
