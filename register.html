@@ -158,6 +158,15 @@
       font-size:12px; font-weight:800; white-space:nowrap; flex-shrink:0;
     }
 
+    /* ── REGISTRATION CLOSED ── */
+    .reg-card-closed { opacity:.6; border-left-color:#94a3b8; }
+    .closed-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:#f1f5f9; border:1.5px solid #cbd5e1;
+      color:#64748b; border-radius:99px; padding:8px 14px;
+      font-size:12px; font-weight:800; white-space:nowrap; flex-shrink:0;
+    }
+
     /* ── SECTION DIVIDER ── */
     .reg-sep {
       display:flex; align-items:center; gap:12px; margin:24px 0 10px;
@@ -208,27 +217,23 @@
     </div>
 
     <!-- Alokya Teenpreneurs -->
-    <div class="reg-card">
+    <div class="reg-card reg-card-closed">
       <div class="reg-card-ico">💡</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Alokya Teenpreneurs</div>
         <div class="reg-card-note">Teen entrepreneurship showcase</div>
       </div>
-      <a class="reg-card-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCApkMne8sJu66HvE6lmnXSpK_OkM0o3jGCC08L1qRl1nWuQ/viewform" target="_blank" rel="noopener">
-        Register <span>→</span>
-      </a>
+      <div class="closed-badge">🔒 Registration Closed</div>
     </div>
 
     <!-- Kids Christmas DIY -->
-    <div class="reg-card">
+    <div class="reg-card reg-card-closed">
       <div class="reg-card-ico">🎨</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Kids Christmas DIY (4-10 yrs)</div>
         <div class="reg-card-note">Creative crafts workshop</div>
       </div>
-      <a class="reg-card-btn" href="https://docs.google.com/forms/d/1irYXRlcoh2xK0za4vagy4yCTiHpZ2LTrHlVBcIAZJCg/viewform" target="_blank" rel="noopener">
-        Register <span>→</span>
-      </a>
+      <div class="closed-badge">🔒 Registration Closed</div>
     </div>
 
     <!-- ── 20th December ── -->
@@ -238,19 +243,17 @@
     </div>
 
     <!-- Group Dance -->
-    <div class="reg-card">
+    <div class="reg-card reg-card-closed">
       <div class="reg-card-ico">💃</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Christmas Group Dance</div>
         <div class="reg-card-note">Open for all residents</div>
       </div>
-      <a class="reg-card-btn" href="https://forms.gle/mJHgNUWbVUfTWYJf6" target="_blank" rel="noopener">
-        Register <span>→</span>
-      </a>
+      <div class="closed-badge">🔒 Registration Closed</div>
     </div>
 
     <!-- Christmas Choir (grouped) -->
-    <div class="reg-group-card">
+    <div class="reg-group-card reg-card-closed">
       <div class="reg-group-hd">
         <div class="reg-card-ico">🎶</div>
         <div class="reg-card-info">
@@ -259,25 +262,18 @@
         </div>
       </div>
       <div class="reg-group-btns">
-        <a class="reg-sub-btn" href="https://forms.gle/QBxecEyvE9pQf2jf7" target="_blank" rel="noopener">
-          🎵 Kids Choir
-        </a>
-        <a class="reg-sub-btn" href="https://forms.gle/LMTuauYUAuorPgij9" target="_blank" rel="noopener">
-          🎵 Adults &amp; 10+ Choir
-        </a>
+        <div class="closed-badge">🔒 Registration Closed</div>
       </div>
     </div>
 
     <!-- Christmas Skit -->
-    <div class="reg-card">
+    <div class="reg-card reg-card-closed">
       <div class="reg-card-ico">🎭</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Christmas Skit</div>
         <div class="reg-card-note">Open for all residents</div>
       </div>
-      <a class="reg-card-btn" href="https://forms.gle/tXnyCo1ZtBnFHWG37" target="_blank" rel="noopener">
-        Register <span>→</span>
-      </a>
+      <div class="closed-badge">🔒 Registration Closed</div>
     </div>
 
     <!-- Section divider -->
@@ -288,33 +284,39 @@
     </div>
 
     <!-- Secret Santa Club -->
-    <div class="reg-card reg-card-coming">
+    <div class="reg-card">
       <div class="reg-card-ico">🎁</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Secret Santa Club</div>
         <div class="reg-card-note">Register your family &amp; share your child's Christmas wish</div>
       </div>
-      <div class="coming-badge">🔔 Coming Soon</div>
+      <a class="reg-card-btn" href="index.html">
+        Register <span>→</span>
+      </a>
     </div>
 
     <!-- Deck the Homes -->
-    <div class="reg-card reg-card-coming">
+    <div class="reg-card">
       <div class="reg-card-ico">🏡</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Deck The Homes</div>
         <div class="reg-card-note">Christmas Home Décor Challenge — enter your flat</div>
       </div>
-      <div class="coming-badge">🔔 Coming Soon</div>
+      <a class="reg-card-btn" href="index.html">
+        Register <span>→</span>
+      </a>
     </div>
 
     <!-- Christmas Dinner -->
-    <div class="reg-card reg-card-coming">
+    <div class="reg-card">
       <div class="reg-card-ico">🍽️</div>
       <div class="reg-card-info">
         <div class="reg-card-name">Christmas Dinner</div>
         <div class="reg-card-note">Secure your family's food coupon for the grand feast</div>
       </div>
-      <div class="coming-badge">🔔 Coming Soon</div>
+      <a class="reg-card-btn" href="home.html">
+        Register <span>→</span>
+      </a>
     </div>
 
     <!-- CSR Activity -->
