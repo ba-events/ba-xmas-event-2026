@@ -282,10 +282,17 @@ a.hero-pill:hover {
 .meal-btn.nv-active { border-color:#c62828; color:#c62828; background:#fef2f2; }
 .meal-btn.vg-active { border-color:var(--grn2); color:var(--grn); background:#f0fdf4; }
 .meal-price-lbl { font-size:11px; color:var(--muted); margin-top:5px; font-weight:600; text-align:center; }
-.person-meal-row { display:flex; align-items:center; gap:7px; margin-top:8px; }
-.person-lbl { font-size:11px; font-weight:800; color:var(--muted); min-width:48px; text-align:left; flex-shrink:0; }
-.person-meal-row .meal-tog { margin-top:0; flex:1; }
-.person-price { font-size:11px; font-weight:700; color:var(--muted); min-width:36px; text-align:right; flex-shrink:0; }
+.meal-split { margin-top:10px; display:flex; flex-direction:column; gap:5px; }
+.meal-split-row { display:flex; align-items:center; gap:6px; }
+.meal-chip { font-size:10px; font-weight:800; border-radius:6px; padding:4px 7px; min-width:76px; text-align:center; white-space:nowrap; flex-shrink:0; }
+.meal-chip.nv { background:#fef2f2; color:#c62828; border:1.5px solid #fca5a5; }
+.meal-chip.vg { background:#f0fdf4; color:#15803d; border:1.5px solid #86efac; }
+.meal-mini-ctrl { display:flex; align-items:center; gap:5px; flex:1; justify-content:center; }
+.meal-mini-btn { width:24px; height:24px; border-radius:50%; border:1.5px solid var(--border); background:#fff; font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--grn2); font-family:inherit; transition:all .15s; flex-shrink:0; line-height:1; }
+.meal-mini-btn:hover { background:var(--grn2); color:#fff; border-color:var(--grn2); }
+.meal-mini-btn:active { transform:scale(.9); }
+.meal-mini-num { font-size:15px; font-weight:900; color:var(--ink); min-width:18px; text-align:center; }
+.meal-split-price { font-size:10px; color:var(--muted); font-weight:700; min-width:32px; text-align:right; flex-shrink:0; }
 
 /* ── AMOUNT BOX ──────────────────────────────────────── */
 .amt-box {
@@ -840,7 +847,7 @@ const PRICES = {
 
 // ── State ─────────────────────────────────────────────
 let formData = {};
-let meals    = { adults: ['nonveg'], kids: [] };
+let meals    = { adults: { nonveg: 1, veg: 0 }, kids: { nonveg: 0, veg: 0 } };
 
 // ── Init ──────────────────────────────────────────────
 addEventListener("DOMContentLoaded", () => {
@@ -890,31 +897,41 @@ function adjustCount(id, delta) {
   el.value   = val;
   document.getElementById(id + "-lbl").textContent = val;
   const type = id === "inp-adults" ? "adults" : "kids";
+  // Preserve veg count, clamp to new total; fill rest as nonveg
+  const veg = Math.min(meals[type].veg, val);
+  meals[type] = { veg, nonveg: val - veg };
   renderMeals(type);
 }
 
-// ── Meal toggle ───────────────────────────────────────
-function setPersonMeal(type, idx, choice) {
-  meals[type][idx] = choice;
+// ── Meal split counters ───────────────────────────────
+function adjustMealSplit(type, meal, delta) {
+  const total = parseInt(document.getElementById('inp-' + type).value, 10) || 0;
+  const other = meal === 'nonveg' ? 'veg' : 'nonveg';
+  const newVal = Math.min(total, Math.max(0, meals[type][meal] + delta));
+  meals[type][meal]  = newVal;
+  meals[type][other] = total - newVal;
   renderMeals(type);
 }
 
 function renderMeals(type) {
   const count = parseInt(document.getElementById('inp-' + type).value, 10) || 0;
   const container = document.getElementById('meal-rows-' + type);
-  while (meals[type].length < count) meals[type].push('nonveg');
-  meals[type] = meals[type].slice(0, count);
   if (count === 0) { container.innerHTML = ''; calcAmount(); return; }
-  const label = type === 'adults' ? 'Adult' : 'Kid';
-  if (count === 1) {
-    const m = meals[type][0];
-    container.innerHTML =
-      `<div class="meal-tog"><button class="meal-btn ${m==='nonveg'?'nv-active':''}" onclick="setPersonMeal('${type}',0,'nonveg')">🥩 Non-Veg</button><button class="meal-btn ${m==='veg'?'vg-active':''}" onclick="setPersonMeal('${type}',0,'veg')">🥗 Veg</button></div><div class="meal-price-lbl">₹${PRICES[type][m]} / person</div>`;
-  } else {
-    container.innerHTML = meals[type].map((m, i) =>
-      `<div class="person-meal-row"><span class="person-lbl">${label} ${i+1}</span><div class="meal-tog"><button class="meal-btn ${m==='nonveg'?'nv-active':''}" onclick="setPersonMeal('${type}',${i},'nonveg')">🥩 Non-Veg</button><button class="meal-btn ${m==='veg'?'vg-active':''}" onclick="setPersonMeal('${type}',${i},'veg')">🥗 Veg</button></div><span class="person-price">₹${PRICES[type][m]}</span></div>`
-    ).join('');
-  }
+  const nv = meals[type].nonveg, vg = meals[type].veg;
+  const nvP = nv * PRICES[type].nonveg, vgP = vg * PRICES[type].veg;
+  container.innerHTML =
+    `<div class="meal-split">` +
+    `<div class="meal-split-row"><span class="meal-chip nv">🥩 Non-Veg</span>` +
+    `<div class="meal-mini-ctrl"><button class="meal-mini-btn" onclick="adjustMealSplit('${type}','nonveg',-1)">−</button>` +
+    `<span class="meal-mini-num">${nv}</span>` +
+    `<button class="meal-mini-btn" onclick="adjustMealSplit('${type}','nonveg',1)">+</button></div>` +
+    `<span class="meal-split-price">${nvP > 0 ? '₹'+nvP : '—'}</span></div>` +
+    `<div class="meal-split-row"><span class="meal-chip vg">🥗 Veg</span>` +
+    `<div class="meal-mini-ctrl"><button class="meal-mini-btn" onclick="adjustMealSplit('${type}','veg',-1)">−</button>` +
+    `<span class="meal-mini-num">${vg}</span>` +
+    `<button class="meal-mini-btn" onclick="adjustMealSplit('${type}','veg',1)">+</button></div>` +
+    `<span class="meal-split-price">${vgP > 0 ? '₹'+vgP : '—'}</span></div>` +
+    `</div>`;
   calcAmount();
 }
 
