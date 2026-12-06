@@ -203,9 +203,10 @@ function registerAttendee(p) {
   const adults_meal  = clean(p.adults_meal  || "nonveg").toLowerCase();
   const kids_meal    = clean(p.kids_meal    || "nonveg").toLowerCase();
 
-  const adults_price = adults_meal === "veg" ? 700 : 850;
-  const kids_price   = kids_meal   === "veg" ? 450 : 600;
-  const amount = (adults * adults_price) + (kids * kids_price);
+  const adultMeals = adults_meal.split(",").map(m => m.trim());
+  const kidMeals   = kids_meal.split(",").map(m => m.trim()).filter(Boolean);
+  const amount = adultMeals.reduce((s, m) => s + (m === "veg" ? 700 : 850), 0)
+               + kidMeals.reduce((s, m) => s + (m === "veg" ? 450 : 600), 0);
 
   const exp_full  = experiences || "";
 

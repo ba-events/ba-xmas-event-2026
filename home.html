@@ -922,26 +922,49 @@ function renderMeals(type) {
 function calcAmount() {
   const adults = Math.max(0, parseInt(document.getElementById("inp-adults").value) || 0);
   const kids   = Math.max(0, parseInt(document.getElementById("inp-kids").value)   || 0);
-  const adultP = PRICES.adults[meals.adults];
-  const kidsP  = PRICES.kids[meals.kids];
-  const total  = (adults * adultP) + (kids * kidsP);
+  const adultCosts = meals.adults.slice(0, adults).map(m => PRICES.adults[m]);
+  const kidCosts   = meals.kids.slice(0, kids).map(m => PRICES.kids[m]);
+  const adultTotal = adultCosts.reduce((s, v) => s + v, 0);
+  const kidsTotal  = kidCosts.reduce((s, v) => s + v, 0);
+  const total = adultTotal + kidsTotal;
   let bd = "";
-  if (adults > 0) bd += adults + " adult" + (adults > 1 ? "s" : "") + " × ₹" + adultP + " (" + (meals.adults === 'veg' ? 'Veg' : 'Non-Veg') + ")";
-  if (kids   > 0) bd += (bd ? "  +  " : "") + kids + " kid" + (kids > 1 ? "s" : "") + " × ₹" + kidsP + " (" + (meals.kids === 'veg' ? 'Veg' : 'Non-Veg') + ")";
+  if (adults > 0) {
+    if (adults === 1) {
+      bd += "1 adult × ₹" + adultCosts[0] + " (" + (meals.adults[0] === 'veg' ? 'Veg' : 'Non-Veg') + ")";
+    } else {
+      const nvA = meals.adults.filter(m => m === 'nonveg').length;
+      const vgA = adults - nvA;
+      const parts = [];
+      if (nvA) parts.push(nvA + " Non-Veg × ₹850");
+      if (vgA) parts.push(vgA + " Veg × ₹700");
+      bd += parts.join(" + ") + " (Adults)";
+    }
+  }
+  if (kids > 0) {
+    if (bd) bd += "  +  ";
+    if (kids === 1) {
+      bd += "1 kid × ₹" + kidCosts[0] + " (" + (meals.kids[0] === 'veg' ? 'Veg' : 'Non-Veg') + ")";
+    } else {
+      const nvK = meals.kids.filter(m => m === 'nonveg').length;
+      const vgK = kids - nvK;
+      const parts = [];
+      if (nvK) parts.push(nvK + " Non-Veg × ₹600");
+      if (vgK) parts.push(vgK + " Veg × ₹450");
+      bd += parts.join(" + ") + " (Kids)";
+    }
+  }
   if (!bd) bd = "—";
   document.getElementById("amt-breakdown").textContent = bd;
   document.getElementById("amt-total").textContent     = "₹" + total;
   document.getElementById("pay-amount").textContent    = "₹" + total;
   document.getElementById("pay-amount-2").textContent  = "₹" + total;
-}
-
-function generateQR() {
-  const adults = parseInt(document.getElementById("inp-adults").value) || 1;
-  const kids   = parseInt(document.getElementById("inp-kids").value)   || 0;
-  const total  = (adults * PRICES.adults[meals.adults]) + (kids * PRICES.kids[meals.kids]);
   const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
   document.getElementById("upi-qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiStr) + "&ecc=M";
   document.getElementById("upi-id-text").textContent = UPI_ID;
+}
+
+function generateQR() {
+  calcAmount();
 }
 
 // ── Flat normalizer ───────────────────────────────────
@@ -976,14 +999,19 @@ function goToPayment() {
     if (first) { first.scrollIntoView({behavior:"smooth",block:"center"}); const inp = first.querySelector("input"); if (inp) setTimeout(()=>inp.focus(),350); }
     return;
   }
+  const fAdults = parseInt(document.getElementById("inp-adults").value) || 1;
+  const fKids   = parseInt(document.getElementById("inp-kids").value)   || 0;
+  const fAdultMeals = meals.adults.slice(0, fAdults);
+  const fKidMeals   = meals.kids.slice(0, fKids);
   formData = {
     name, flat: normalizeFlat(flat), phone, email: email || "",
-    adults: parseInt(document.getElementById("inp-adults").value) || 1,
-    kids:   parseInt(document.getElementById("inp-kids").value)   || 0,
-    adults_meal: meals.adults,
-    kids_meal:   meals.kids
+    adults: fAdults,
+    kids:   fKids,
+    adults_meal: fAdultMeals.join(','),
+    kids_meal:   fKidMeals.join(',')
   };
-  formData.amount = (formData.adults * PRICES.adults[formData.adults_meal]) + (formData.kids * PRICES.kids[formData.kids_meal]);
+  formData.amount = fAdultMeals.reduce((s, m) => s + PRICES.adults[m], 0)
+                  + fKidMeals.reduce((s, m) => s + PRICES.kids[m], 0);
   generateQR();
   showPanel(2);
 }
@@ -1032,14 +1060,20 @@ async function submitRegistration() {
 
 function handleSuccess(data) {
   const first = (data.name || formData.name || "").split(" ")[0];
-  const adultMeal = data.adults_meal || formData.adults_meal || 'nonveg';
-  const kidsMeal  = data.kids_meal   || formData.kids_meal   || 'nonveg';
-  const mealLabel = m => m === 'veg' ? '🥗 Veg' : '🥩 Non-Veg';
+  const adultMeals = (data.adults_meal || formData.adults_meal || 'nonveg').split(',').map(m => m.trim());
+  const kidMeals   = (data.kids_meal   || formData.kids_meal   || '').split(',').map(m => m.trim()).filter(Boolean);
+  function mealSummary(arr, count) {
+    if (!count) return '—';
+    if (count === 1) return arr[0] === 'veg' ? '🥗 Veg' : '🥩 Non-Veg';
+    const nv = arr.filter(m => m === 'nonveg').length, vg = count - nv;
+    const parts = []; if (nv) parts.push(nv + ' Non-Veg'); if (vg) parts.push(vg + ' Veg');
+    return count + ' (' + parts.join(', ') + ')';
+  }
   document.getElementById("conf-name").textContent        = "Welcome, " + first + "! 🎄";
   document.getElementById("conf-name-ticket").textContent = first + " Family";
   document.getElementById("conf-flat").textContent        = data.flat;
-  document.getElementById("conf-adults").textContent      = data.adults + " × " + mealLabel(adultMeal);
-  document.getElementById("conf-kids").textContent        = data.kids > 0 ? (data.kids + " × " + mealLabel(kidsMeal)) : "—";
+  document.getElementById("conf-adults").textContent      = mealSummary(adultMeals, data.adults);
+  document.getElementById("conf-kids").textContent        = data.kids > 0 ? mealSummary(kidMeals, data.kids) : '—';
   document.getElementById("conf-amount").textContent      = "₹" + data.amount;
   if (data.ticketId) {
     document.getElementById("conf-ticket").textContent       = data.ticketId;
