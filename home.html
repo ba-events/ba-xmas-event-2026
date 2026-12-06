@@ -1009,17 +1009,16 @@ function goToPayment() {
   }
   const fAdults = parseInt(document.getElementById("inp-adults").value) || 1;
   const fKids   = parseInt(document.getElementById("inp-kids").value)   || 0;
-  const adultMealStr = Array(meals.adults.nonveg).fill('nonveg').concat(Array(meals.adults.veg).fill('veg')).join(',');
-  const kidMealStr   = fKids > 0 ? Array(meals.kids.nonveg).fill('nonveg').concat(Array(meals.kids.veg).fill('veg')).join(',') : '';
   formData = {
     name, flat: normalizeFlat(flat), phone, email: email || "",
-    adults: fAdults,
-    kids:   fKids,
-    adults_meal: adultMealStr,
-    kids_meal:   kidMealStr
+    adults: fAdults, kids: fKids,
+    adults_nv: meals.adults.nonveg,
+    adults_vg: meals.adults.veg,
+    kids_nv:   fKids > 0 ? meals.kids.nonveg : 0,
+    kids_vg:   fKids > 0 ? meals.kids.veg   : 0,
   };
   formData.amount = meals.adults.nonveg * PRICES.adults.nonveg + meals.adults.veg * PRICES.adults.veg
-                  + meals.kids.nonveg * PRICES.kids.nonveg + meals.kids.veg * PRICES.kids.veg;
+                  + (fKids > 0 ? meals.kids.nonveg * PRICES.kids.nonveg + meals.kids.veg * PRICES.kids.veg : 0);
   generateQR();
   showPanel(2);
 }
@@ -1054,11 +1053,11 @@ async function submitRegistration() {
   const btn = document.getElementById("submit-btn");
   btn.innerHTML = '<span class="spin"></span> Submitting…'; btn.disabled = true;
   await new Promise(r => setTimeout(r, Math.random() * 2000));
-  let data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, adults_meal:formData.adults_meal, kids_meal:formData.kids_meal, utr, experiences});
+  let data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, adults_nv:formData.adults_nv, adults_vg:formData.adults_vg, kids_nv:formData.kids_nv, kids_vg:formData.kids_vg, utr, experiences});
   if (data === null) {
     toast("Retrying…");
     await new Promise(r => setTimeout(r, 2000 + Math.random() * 2000));
-    data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, adults_meal:formData.adults_meal, kids_meal:formData.kids_meal, utr, experiences});
+    data = await jsonp({action:"register", name:formData.name, flat:formData.flat, phone:formData.phone, email:formData.email, adults:formData.adults, kids:formData.kids, adults_nv:formData.adults_nv, adults_vg:formData.adults_vg, kids_nv:formData.kids_nv, kids_vg:formData.kids_vg, utr, experiences});
   }
   btn.innerHTML = "🎄 Submit Registration"; btn.disabled = false;
   if (!data) return;

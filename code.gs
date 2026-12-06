@@ -33,8 +33,10 @@ const CFG = {
   C_CHECKED_IN:  14,  // number of people checked in so far
   C_REMAINING:   15,  // number still to arrive
   C_EXPERIENCES: 16,  // comma-separated volunteer interest choices
-  C_ADULTS_MEAL: 17,  // veg | nonveg
-  C_KIDS_MEAL:   18,  // veg | nonveg
+  C_ADULTS_NV:   17,  // Adults Non-Veg count
+  C_ADULTS_VG:   18,  // Adults Veg count
+  C_KIDS_NV:     19,  // Kids Non-Veg count
+  C_KIDS_VG:     20,  // Kids Veg count
 
   WA_TEMPLATE: `Hi {NAME} 👋\n\nThank you for registering for *{EVENT_NAME}*! 🎄\n\nYour family is officially part of *BA Christmas 2026* 🎉\n\n📍 {EVENT_VENUE}\n📅 {EVENT_DATE}\n\n👥 Adults: {ADULTS}  |  Kids: {KIDS}\n🏠 Villament: {FLAT}\n🎟 Ticket ID: *{TICKET_ID}*\n\n🎁 *This ticket is your Food Coupon!*\nShow the QR code or Ticket ID at the food counter to be served.\n\n📲 Your QR code (screenshot & keep handy):\n{QR_URL}\n\n🎅 *Merry Christmas!* 🎅\nWishing your family joy, togetherness and a wonderful Christmas!\n\nSee you on the evening of 20 Dec 🎊`,
 };
@@ -200,13 +202,12 @@ function registerAttendee(p) {
   const kids   = parseInt(p.kids   || "0", 10) || 0;
   const utr    = clean(p.utr    || "");
   const experiences  = clean(p.experiences  || "");
-  const adults_meal  = clean(p.adults_meal  || "nonveg").toLowerCase();
-  const kids_meal    = clean(p.kids_meal    || "nonveg").toLowerCase();
+  const adults_nv = parseInt(p.adults_nv || "0", 10) || 0;
+  const adults_vg = parseInt(p.adults_vg || "0", 10) || 0;
+  const kids_nv   = parseInt(p.kids_nv   || "0", 10) || 0;
+  const kids_vg   = parseInt(p.kids_vg   || "0", 10) || 0;
 
-  const adultMeals = adults_meal.split(",").map(m => m.trim());
-  const kidMeals   = kids_meal.split(",").map(m => m.trim()).filter(Boolean);
-  const amount = adultMeals.reduce((s, m) => s + (m === "veg" ? 700 : 850), 0)
-               + kidMeals.reduce((s, m) => s + (m === "veg" ? 450 : 600), 0);
+  const amount = adults_nv * 850 + adults_vg * 700 + kids_nv * 600 + kids_vg * 450;
 
   const exp_full  = experiences || "";
 
@@ -221,7 +222,7 @@ function registerAttendee(p) {
 
     sheet.appendRow([
       new Date(), name, flat, phone, adults, kids,
-      "UTR: " + utr + " | ₹" + amount, email, "", "PENDING", "", "", "", 0, adults + kids, exp_full, adults_meal, kids_meal,
+      "UTR: " + utr + " | ₹" + amount, email, "", "PENDING", "", "", "", 0, adults + kids, exp_full, adults_nv, adults_vg, kids_nv, kids_vg,
     ]);
     SpreadsheetApp.flush();
     clearListCache();
@@ -230,7 +231,7 @@ function registerAttendee(p) {
     return { ok: false, message: "Server error — please try again" };
   }
 
-  return { ok: true, name, flat, adults, kids, amount, email, adults_meal, kids_meal };
+  return { ok: true, name, flat, adults, kids, amount, email, adults_nv, adults_vg, kids_nv, kids_vg };
 }
 
 
@@ -328,8 +329,10 @@ function getSheetData() {
       checkedIn:   Number(data[i][CFG.C_CHECKED_IN  - 1] || 0),
       remaining:   Number(data[i][CFG.C_REMAINING   - 1] || 0),
       experiences: String(data[i][CFG.C_EXPERIENCES - 1] || ""),
-      adultsMeal:  String(data[i][CFG.C_ADULTS_MEAL - 1] || ""),
-      kidsMeal:    String(data[i][CFG.C_KIDS_MEAL   - 1] || ""),
+      adultsNv:  Number(data[i][CFG.C_ADULTS_NV - 1] || 0),
+      adultsVg:  Number(data[i][CFG.C_ADULTS_VG - 1] || 0),
+      kidsNv:    Number(data[i][CFG.C_KIDS_NV   - 1] || 0),
+      kidsVg:    Number(data[i][CFG.C_KIDS_VG   - 1] || 0),
     });
   }
   return rows;
