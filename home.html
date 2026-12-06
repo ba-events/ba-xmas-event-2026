@@ -1067,20 +1067,20 @@ async function submitRegistration() {
 
 function handleSuccess(data) {
   const first = (data.name || formData.name || "").split(" ")[0];
-  const adultMeals = (data.adults_meal || formData.adults_meal || 'nonveg').split(',').map(m => m.trim());
-  const kidMeals   = (data.kids_meal   || formData.kids_meal   || '').split(',').map(m => m.trim()).filter(Boolean);
-  function mealSummary(arr, count) {
+  const aNv = data.adults_nv ?? formData.adults_nv ?? (data.adults || 0);
+  const aVg = data.adults_vg ?? formData.adults_vg ?? 0;
+  const kNv = data.kids_nv   ?? formData.kids_nv   ?? 0;
+  const kVg = data.kids_vg   ?? formData.kids_vg   ?? 0;
+  function mealSummary(nv, vg, count) {
     if (!count) return '—';
-    if (count === 1) return arr[0] === 'veg' ? '🥗 Veg' : '🥩 Non-Veg';
-    const nv = arr.filter(m => m === 'nonveg').length, vg = count - nv;
     const parts = []; if (nv) parts.push(nv + ' Non-Veg'); if (vg) parts.push(vg + ' Veg');
-    return count + ' (' + parts.join(', ') + ')';
+    return parts.join(' + ') || count + ' Non-Veg';
   }
   document.getElementById("conf-name").textContent        = "Welcome, " + first + "! 🎄";
   document.getElementById("conf-name-ticket").textContent = first + " Family";
   document.getElementById("conf-flat").textContent        = data.flat;
-  document.getElementById("conf-adults").textContent      = mealSummary(adultMeals, data.adults);
-  document.getElementById("conf-kids").textContent        = data.kids > 0 ? mealSummary(kidMeals, data.kids) : '—';
+  document.getElementById("conf-adults").textContent      = mealSummary(aNv, aVg, data.adults);
+  document.getElementById("conf-kids").textContent        = data.kids > 0 ? mealSummary(kNv, kVg, data.kids) : '—';
   document.getElementById("conf-amount").textContent      = "₹" + data.amount;
   if (data.ticketId) {
     document.getElementById("conf-ticket").textContent       = data.ticketId;
