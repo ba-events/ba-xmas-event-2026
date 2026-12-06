@@ -631,35 +631,6 @@ a.hero-pill:hover {
       <!-- ── Panel 1 ─── -->
       <div class="panel active" id="panel1">
 
-        <div class="card">
-          <div class="card-head"><span class="ch-icon">👤</span><div><div class="ch-title">Your Details</div><div class="ch-sub">Tell us who you are</div></div></div>
-          <div class="card-body">
-            <div class="frow">
-              <div class="field" id="f-name">
-                <label>Full Name *</label>
-                <input id="inp-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name"/>
-                <div class="err">Please enter your full name</div>
-              </div>
-              <div class="field" id="f-flat">
-                <label>BA Villament # *</label>
-                <input id="inp-flat" type="text" placeholder="e.g. B01-01"/>
-                <div class="err">Please enter your villament #</div>
-              </div>
-            </div>
-            <div class="field" id="f-phone">
-              <label>WhatsApp Number *</label>
-              <input id="inp-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')"/>
-              <div class="hint">🎁 Your entry ticket will be sent here</div>
-              <div class="err">Please enter a valid 10-digit number</div>
-            </div>
-            <div class="field" id="f-email">
-              <label>Email <span style="font-weight:400;text-transform:none;color:var(--muted)">(optional)</span></label>
-              <input id="inp-email" type="email" inputmode="email" placeholder="e.g. priya@gmail.com" autocomplete="email"/>
-              <div class="err">Enter a valid email address</div>
-            </div>
-          </div>
-        </div>
-
         <!-- ── DINNER MENU CARD ── -->
         <div class="card">
           <div class="card-head menu-toggle-row" onclick="toggleMenu()">
@@ -735,6 +706,35 @@ a.hero-pill:hover {
                 <span class="menu-tag">Beeda</span>
                 <span class="menu-tag">Water Bottles</span>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="ch-icon">👤</span><div><div class="ch-title">Your Details</div><div class="ch-sub">Tell us who you are</div></div></div>
+          <div class="card-body">
+            <div class="frow">
+              <div class="field" id="f-name">
+                <label>Full Name *</label>
+                <input id="inp-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name"/>
+                <div class="err">Please enter your full name</div>
+              </div>
+              <div class="field" id="f-flat">
+                <label>BA Villament # *</label>
+                <input id="inp-flat" type="text" placeholder="e.g. B01-01"/>
+                <div class="err">Please enter your villament #</div>
+              </div>
+            </div>
+            <div class="field" id="f-phone">
+              <label>WhatsApp Number *</label>
+              <input id="inp-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')"/>
+              <div class="hint">🎁 Your entry ticket will be sent here</div>
+              <div class="err">Please enter a valid 10-digit number</div>
+            </div>
+            <div class="field" id="f-email">
+              <label>Email <span style="font-weight:400;text-transform:none;color:var(--muted)">(optional)</span></label>
+              <input id="inp-email" type="email" inputmode="email" placeholder="e.g. priya@gmail.com" autocomplete="email"/>
+              <div class="err">Enter a valid email address</div>
             </div>
           </div>
         </div>
