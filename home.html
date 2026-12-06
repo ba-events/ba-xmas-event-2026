@@ -1209,15 +1209,18 @@ async function lookupTicket() {
     res.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:14px;font-size:13px;color:#b91c1c;text-align:center">' + (data&&data.message?data.message:"No registration found for these details") + "</div>";
     res.classList.add("show"); return;
   }
-  res.innerHTML = '<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:16px;font-size:13px;color:#14532d">'
+  const tickets = data.tickets || [data];
+  res.innerHTML = tickets.map(t =>
+    '<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:16px;font-size:13px;color:#14532d;margin-bottom:10px">'
     + '<div style="font-size:16px;font-weight:800;margin-bottom:10px">🎄 Ticket Found!</div>'
-    + '<div style="margin-bottom:6px"><strong>Name:</strong> '+(data.name||'')+'</div>'
-    + '<div style="margin-bottom:6px"><strong>Villament:</strong> '+(data.flat||'')+'</div>'
-    + '<div style="margin-bottom:6px"><strong>Guests:</strong> '+(data.adults||0)+' adults · '+(data.kids||0)+' kids</div>'
-    + '<div style="margin-bottom:6px"><strong>Amount:</strong> ₹'+(data.amount||'')+'</div>'
-    + '<div><strong>Status:</strong> '+(data.status||'')+'</div>'
-    + (data.ticketId?'<div style="margin-top:10px;font-size:15px;font-weight:800;letter-spacing:2px;color:var(--grn)">🎟️ '+data.ticketId+'</div>':'')
-    + '</div>';
+    + '<div style="margin-bottom:6px"><strong>Name:</strong> '+(t.name||'')+'</div>'
+    + '<div style="margin-bottom:6px"><strong>Villament:</strong> '+(t.flat||'')+'</div>'
+    + '<div style="margin-bottom:6px"><strong>Guests:</strong> '+(t.adults||0)+' adults · '+(t.kids||0)+' kids</div>'
+    + '<div style="margin-bottom:6px"><strong>Amount:</strong> ₹'+(t.amount||'')+'</div>'
+    + '<div><strong>Status:</strong> '+(t.status||'')+'</div>'
+    + (t.ticketId?'<div style="margin-top:10px;font-size:15px;font-weight:800;letter-spacing:2px;color:var(--grn)">🎟️ '+t.ticketId+'</div>':'')
+    + '</div>'
+  ).join('');
   res.classList.add("show");
 }
 
