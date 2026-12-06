@@ -32,7 +32,9 @@ const CFG = {
   C_QR_URL:      13,
   C_CHECKED_IN:  14,  // number of people checked in so far
   C_REMAINING:   15,  // number still to arrive
-  C_EXPERIENCES: 16,  // comma-separated experience choices from registration form
+  C_EXPERIENCES: 16,  // comma-separated volunteer interest choices
+  C_ADULTS_MEAL: 17,  // veg | nonveg
+  C_KIDS_MEAL:   18,  // veg | nonveg
 
   WA_TEMPLATE: `Hi {NAME} 👋\n\nThank you for registering for *{EVENT_NAME}*! 🎄\n\nYour family is officially part of *BA Christmas 2026* 🎉\n\n📍 {EVENT_VENUE}\n📅 {EVENT_DATE}\n\n👥 Adults: {ADULTS}  |  Kids: {KIDS}\n🏠 Villament: {FLAT}\n🎟 Ticket ID: *{TICKET_ID}*\n\n🎁 *This ticket is your Food Coupon!*\nShow the QR code or Ticket ID at the food counter to be served.\n\n📲 Your QR code (screenshot & keep handy):\n{QR_URL}\n\n🎅 *Merry Christmas!* 🎅\nWishing your family joy, togetherness and a wonderful Christmas!\n\nSee you on the evening of 20 Dec 🎊`,
 };
@@ -205,8 +207,7 @@ function registerAttendee(p) {
   const kids_price   = kids_meal   === "veg" ? 450 : 600;
   const amount = (adults * adults_price) + (kids * kids_price);
 
-  const meal_info = "meal_adults:" + adults_meal + ",meal_kids:" + kids_meal;
-  const exp_full  = meal_info + (experiences ? "," + experiences : "");
+  const exp_full  = experiences || "";
 
   if (!name)  return { ok: false, message: "Name is required" };
   if (!flat)  return { ok: false, message: "Unit number is required" };
@@ -231,7 +232,7 @@ function registerAttendee(p) {
 
     sheet.appendRow([
       new Date(), name, flat, phone, adults, kids,
-      "UTR: " + utr + " | ₹" + amount, email, "", "PENDING", "", "", "", 0, adults + kids, exp_full,
+      "UTR: " + utr + " | ₹" + amount, email, "", "PENDING", "", "", "", 0, adults + kids, exp_full, adults_meal, kids_meal,
     ]);
     SpreadsheetApp.flush();
     clearListCache();
@@ -338,6 +339,8 @@ function getSheetData() {
       checkedIn:   Number(data[i][CFG.C_CHECKED_IN  - 1] || 0),
       remaining:   Number(data[i][CFG.C_REMAINING   - 1] || 0),
       experiences: String(data[i][CFG.C_EXPERIENCES - 1] || ""),
+      adultsMeal:  String(data[i][CFG.C_ADULTS_MEAL - 1] || ""),
+      kidsMeal:    String(data[i][CFG.C_KIDS_MEAL   - 1] || ""),
     });
   }
   return rows;
@@ -704,7 +707,7 @@ function setup() {
 
   const reg = getOrCreateSheet(ss, CFG.SHEET_REG);
   if (reg.getLastRow() === 0) {
-    reg.appendRow(["Timestamp","Name","Flat","Phone","Adults","Kids","Payment","Email","Ticket ID","Status","Approved By","Approved At","QR URL","Checked In","Remaining","Experiences"]);
+    reg.appendRow(["Timestamp","Name","Flat","Phone","Adults","Kids","Payment","Email","Ticket ID","Status","Approved By","Approved At","QR URL","Checked In","Remaining","Experiences","Adults Meal","Kids Meal"]);
     reg.setFrozenRows(1);
   }
 
