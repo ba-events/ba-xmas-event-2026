@@ -993,6 +993,14 @@ function buildSnow() {
   }
 }
 
+// ── Menu toggle ───────────────────────────────────────
+function toggleMenu() {
+  const body = document.getElementById("menu-body");
+  const arr  = document.getElementById("menu-arr");
+  const open = body.classList.toggle("open");
+  arr.classList.toggle("open", open);
+}
+
 // ── Counter ───────────────────────────────────────────
 function adjustCount(id, delta) {
   const el   = document.getElementById(id);
