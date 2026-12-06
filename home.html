@@ -295,6 +295,30 @@ a.hero-pill:hover {
 .meal-mini-num { font-size:15px; font-weight:900; color:var(--ink); min-width:18px; text-align:center; }
 .meal-split-price { font-size:10px; color:var(--muted); font-weight:700; min-width:32px; text-align:right; flex-shrink:0; }
 
+/* ── DINNER MENU CARD ────────────────────────────────── */
+.menu-toggle-row { cursor:pointer; user-select:none; }
+.menu-toggle-row:hover { background:#f9fafb; }
+.menu-toggle-arr { margin-left:auto; font-size:16px; color:var(--muted); transition:transform .25s; display:block; }
+.menu-toggle-arr.open { transform:rotate(180deg); }
+.menu-expand { display:none; padding:4px 16px 16px; }
+.menu-expand.open { display:block; }
+.menu-cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+@media (max-width:500px) { .menu-cols { grid-template-columns:1fr; } }
+.menu-col { border-radius:10px; overflow:hidden; border:1.5px solid var(--border); }
+.menu-col-hd { padding:8px 12px; display:flex; align-items:center; gap:7px; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#fff; }
+.menu-col-hd.veg  { background:linear-gradient(135deg,#2e7d32,#43a047); }
+.menu-col-hd.nveg { background:linear-gradient(135deg,#b71c1c,#c62828); }
+.menu-col-items { padding:10px 12px; background:#fff; }
+.menu-sec { margin-bottom:9px; }
+.menu-sec:last-child { margin-bottom:0; }
+.menu-sec-ttl { font-size:9.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#b45309; margin-bottom:3px; }
+.menu-li { font-size:12px; color:#374151; display:flex; gap:5px; padding:1.5px 0; line-height:1.4; }
+.menu-li::before { content:'·'; color:var(--muted); font-weight:900; flex-shrink:0; }
+.menu-shared { background:#fffbf0; border:1.5px solid #fcd34d; border-radius:10px; padding:10px 14px; }
+.menu-shared-ttl { font-size:9.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#b45309; margin-bottom:7px; text-align:center; }
+.menu-tags { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; }
+.menu-tag { font-size:11px; background:#fef9c3; border:1px solid #fcd34d; color:#78350f; border-radius:20px; padding:3px 10px; font-weight:600; }
+
 /* ── AMOUNT BOX ──────────────────────────────────────── */
 .amt-box {
   background:linear-gradient(135deg,var(--grn),var(--grn2));
