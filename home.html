@@ -1202,7 +1202,7 @@ async function lookupTicket() {
   if (phone.length !== 10 || !flat) { toast("Enter your WhatsApp number and villament #"); return; }
   const btn = document.getElementById("mt-submit-btn");
   btn.innerHTML = '<span class="spin"></span> Searching…'; btn.disabled = true;
-  const data = await jsonp({action:"ticket", phone, flat:normalizeFlat(flat)});
+  const data = await jsonp({action:"getticket", phone, flat:normalizeFlat(flat)});
   btn.innerHTML = "🔍 Find My Ticket"; btn.disabled = false;
   const res = document.getElementById("mt-result");
   if (!data || !data.ok) {
