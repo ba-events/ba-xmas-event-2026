@@ -282,6 +282,10 @@ a.hero-pill:hover {
 .meal-btn.nv-active { border-color:#c62828; color:#c62828; background:#fef2f2; }
 .meal-btn.vg-active { border-color:var(--grn2); color:var(--grn); background:#f0fdf4; }
 .meal-price-lbl { font-size:11px; color:var(--muted); margin-top:5px; font-weight:600; text-align:center; }
+.person-meal-row { display:flex; align-items:center; gap:7px; margin-top:8px; }
+.person-lbl { font-size:11px; font-weight:800; color:var(--muted); min-width:48px; text-align:left; flex-shrink:0; }
+.person-meal-row .meal-tog { margin-top:0; flex:1; }
+.person-price { font-size:11px; font-weight:700; color:var(--muted); min-width:36px; text-align:right; flex-shrink:0; }
 
 /* ── AMOUNT BOX ──────────────────────────────────────── */
 .amt-box {
@@ -636,11 +640,7 @@ a.hero-pill:hover {
                   <input type="hidden" id="inp-adults" value="1"/>
                   <button class="cnt-btn" onclick="adjustCount('inp-adults',1)"  aria-label="Increase adults">+</button>
                 </div>
-                <div class="meal-tog" id="meal-tog-adults">
-                  <button class="meal-btn nv-active" id="meal-adults-nv" onclick="setMeal('adults','nonveg')">🥩 Non-Veg</button>
-                  <button class="meal-btn" id="meal-adults-vg" onclick="setMeal('adults','veg')">🥗 Veg</button>
-                </div>
-                <div class="meal-price-lbl" id="meal-adults-price">₹850 / person</div>
+                <div id="meal-rows-adults"></div>
               </div>
               <div class="counter">
                 <div class="counter-label">Kids<span class="counter-price">6–11 yrs</span></div>
@@ -650,11 +650,7 @@ a.hero-pill:hover {
                   <input type="hidden" id="inp-kids" value="0"/>
                   <button class="cnt-btn" onclick="adjustCount('inp-kids',1)"  aria-label="Increase kids">+</button>
                 </div>
-                <div class="meal-tog" id="meal-tog-kids" style="display:none">
-                  <button class="meal-btn nv-active" id="meal-kids-nv" onclick="setMeal('kids','nonveg')">🥩 Non-Veg</button>
-                  <button class="meal-btn" id="meal-kids-vg" onclick="setMeal('kids','veg')">🥗 Veg</button>
-                </div>
-                <div class="meal-price-lbl" id="meal-kids-price" style="display:none">₹600 / person</div>
+                <div id="meal-rows-kids"></div>
               </div>
             </div>
             <div class="amt-box">
@@ -844,13 +840,14 @@ const PRICES = {
 
 // ── State ─────────────────────────────────────────────
 let formData = {};
-let meals    = { adults: 'nonveg', kids: 'nonveg' };
+let meals    = { adults: ['nonveg'], kids: [] };
 
 // ── Init ──────────────────────────────────────────────
 addEventListener("DOMContentLoaded", () => {
   buildLights();
   buildSnow();
-  calcAmount();
+  renderMeals('adults');
+  renderMeals('kids');
   setupCalendarLinks();
   updateCountdown();
   setInterval(updateCountdown, 1000);
@@ -887,26 +884,37 @@ function buildSnow() {
 
 // ── Counter ───────────────────────────────────────────
 function adjustCount(id, delta) {
-  const el  = document.getElementById(id);
-  const min = id === "inp-adults" ? 1 : 0;
-  const val = Math.min(20, Math.max(min, (parseInt(el.value) || min) + delta));
-  el.value  = val;
+  const el   = document.getElementById(id);
+  const min  = id === "inp-adults" ? 1 : 0;
+  const val  = Math.min(20, Math.max(min, (parseInt(el.value) || min) + delta));
+  el.value   = val;
   document.getElementById(id + "-lbl").textContent = val;
-  if (id === "inp-kids") {
-    const show = val > 0;
-    document.getElementById("meal-tog-kids").style.display   = show ? "" : "none";
-    document.getElementById("meal-kids-price").style.display = show ? "" : "none";
-  }
-  calcAmount();
+  const type = id === "inp-adults" ? "adults" : "kids";
+  renderMeals(type);
 }
 
 // ── Meal toggle ───────────────────────────────────────
-function setMeal(type, choice) {
-  meals[type] = choice;
-  const isNv = choice === 'nonveg';
-  document.getElementById('meal-'+type+'-nv').className = 'meal-btn' + (isNv  ? ' nv-active' : '');
-  document.getElementById('meal-'+type+'-vg').className = 'meal-btn' + (!isNv ? ' vg-active' : '');
-  document.getElementById('meal-'+type+'-price').textContent = '₹' + PRICES[type][choice] + ' / person';
+function setPersonMeal(type, idx, choice) {
+  meals[type][idx] = choice;
+  renderMeals(type);
+}
+
+function renderMeals(type) {
+  const count = parseInt(document.getElementById('inp-' + type).value, 10) || 0;
+  const container = document.getElementById('meal-rows-' + type);
+  while (meals[type].length < count) meals[type].push('nonveg');
+  meals[type] = meals[type].slice(0, count);
+  if (count === 0) { container.innerHTML = ''; calcAmount(); return; }
+  const label = type === 'adults' ? 'Adult' : 'Kid';
+  if (count === 1) {
+    const m = meals[type][0];
+    container.innerHTML =
+      `<div class="meal-tog"><button class="meal-btn ${m==='nonveg'?'nv-active':''}" onclick="setPersonMeal('${type}',0,'nonveg')">🥩 Non-Veg</button><button class="meal-btn ${m==='veg'?'vg-active':''}" onclick="setPersonMeal('${type}',0,'veg')">🥗 Veg</button></div><div class="meal-price-lbl">₹${PRICES[type][m]} / person</div>`;
+  } else {
+    container.innerHTML = meals[type].map((m, i) =>
+      `<div class="person-meal-row"><span class="person-lbl">${label} ${i+1}</span><div class="meal-tog"><button class="meal-btn ${m==='nonveg'?'nv-active':''}" onclick="setPersonMeal('${type}',${i},'nonveg')">🥩 Non-Veg</button><button class="meal-btn ${m==='veg'?'vg-active':''}" onclick="setPersonMeal('${type}',${i},'veg')">🥗 Veg</button></div><span class="person-price">₹${PRICES[type][m]}</span></div>`
+    ).join('');
+  }
   calcAmount();
 }
 
