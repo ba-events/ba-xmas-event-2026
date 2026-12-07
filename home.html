@@ -991,7 +991,6 @@ function calcAmount() {
   document.getElementById("pay-amount").textContent    = "₹" + total;
   document.getElementById("pay-amount-2").textContent  = "₹" + total;
   const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
-  document.getElementById("upi-qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiStr) + "&ecc=M";
   document.getElementById("upi-id-text").textContent = UPI_ID;
 }
 
