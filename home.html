@@ -728,28 +728,8 @@ a.hero-pill:hover {
         </div>
 
         <div class="card">
-          <div class="card-head"><span class="ch-icon">💳</span><div><div class="ch-title">Pay via UPI</div><div class="ch-sub">Tap your app — amount pre-filled ✓</div></div></div>
+          <div class="card-head"><span class="ch-icon">💳</span><div><div class="ch-title">Pay via UPI</div><div class="ch-sub">Scan QR or copy UPI ID — pay from any app</div></div></div>
           <div class="card-body">
-            <p class="upi-note">⚠️ App buttons work on mobile only</p>
-            <div class="upi-apps">
-              <button class="upi-btn u-gpay" onclick="openUpiApp('gpay')">
-                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                <span style="color:#3c4043">G Pay</span>
-              </button>
-              <button class="upi-btn u-phonepe" onclick="openUpiApp('phonepe')">
-                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8c2.76 0 5 2.24 5 5.5S17.76 14 15 14h-3v7H7V3zm5 8h3c1.38 0 2.5-1.12 2.5-2.5S16.38 6 15 6h-3v5z" fill="white"/></svg>
-                PhonePe
-              </button>
-              <button class="upi-btn u-paytm" onclick="openUpiApp('paytm')">
-                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H3V8h18v10zM5 14h4v2H5zm6 0h4v2h-4z" fill="white"/></svg>
-                Paytm
-              </button>
-              <button class="upi-btn u-cred" onclick="openUpiApp('cred')">
-                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7.24l-1.42-1.42C17.07 4.42 14.66 3.5 12 3.5c-2.66 0-5.07.92-6.58 2.32L4 4.4V9h4.6l-1.5-1.5C8.22 6.41 10.01 5.5 12 5.5c2 0 3.79.91 4.9 2l1.1 1.09V7.24zM4 16.76l1.42 1.42C6.93 19.58 9.34 20.5 12 20.5c2.66 0 5.07-.92 6.58-2.32L20 19.6V15h-4.6l1.5 1.5C15.78 17.59 13.99 18.5 12 18.5c-2 0-3.79-.91-4.9-2l-1.1-1.09v1.35z" fill="white"/></svg>
-                CRED
-              </button>
-            </div>
-            <div class="div-or"><span>or scan QR code</span></div>
             <div class="qr-wrap"><img id="upi-qr" src="" width="180" height="180" alt="UPI QR Code"/></div>
             <div class="upi-id-row">
               <span style="font-size:12px;color:var(--muted)">UPI ID:</span>
