@@ -873,7 +873,7 @@ a.hero-pill:hover {
 <script>
 // ── CONFIG ────────────────────────────────────────────
 const API_URL  = "https://script.google.com/macros/s/AKfycbw_Z81c3Zzn56sjKb6rneqxtdcGbina__--02VErGsvtJhfFzG6Q3yZSexVn8jFBqs/exec";
-const UPI_ID   = "9731881088@hdfc";
+const UPI_ID   = "9731881088@yescred";
 const UPI_NAME = "BA Christmas 2026";
 
 // ── PRICING ───────────────────────────────────────────
@@ -1010,7 +1010,7 @@ function calcAmount() {
   document.getElementById("amt-total").textContent     = "₹" + total;
   document.getElementById("pay-amount").textContent    = "₹" + total;
   document.getElementById("pay-amount-2").textContent  = "₹" + total;
-  const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
+  const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
   document.getElementById("upi-qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiStr) + "&ecc=M";
   document.getElementById("upi-id-text").textContent = UPI_ID;
 }
@@ -1163,7 +1163,7 @@ function copyUpi() {
 }
 
 function openUpiApp(app) {
-  const amt = formData.amount || 800;
+  const amt = (formData.amount || 800).toFixed(2);
   const pa  = encodeURIComponent(UPI_ID), pn = encodeURIComponent(UPI_NAME), tn = encodeURIComponent("Jingle Bells 2026");
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent.toLowerCase());
   const schemes = {gpay: isIOS?"gpay://upi/pay":"tez://upi/pay", phonepe:"phonepe://pay", paytm:"paytmmp://pay", cred:"credpay://upi/pay"};
@@ -1176,7 +1176,7 @@ function openUpiApp(app) {
     if (el && !el.value) setTimeout(()=>{ el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus(); toast("Payment done? Paste your UTR below ✅"); }, 500);
   }
   document.addEventListener("visibilitychange", onVis);
-  window.location.href = schemes[app] + "?pa="+pa+"&pn="+pn+"&am="+amt+"&tn="+tn+"&cu=INR";
+  window.location.href = schemes[app] + "?pa="+pa+"&pn="+pn+"&am="+amt+"&tn="+tn+"&cu=INR&mode=04";
 }
 
 // ── JSONP ─────────────────────────────────────────────
