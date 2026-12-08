@@ -300,6 +300,12 @@ a.hero-pill:hover {
 .menu-toggle-row:hover { background:#f9fafb; }
 .menu-toggle-arr { margin-left:auto; font-size:16px; color:var(--muted); transition:transform .25s; display:block; }
 .menu-toggle-arr.open { transform:rotate(180deg); }
+/* collapsible cards */
+.card-head.collapsible { cursor:pointer; user-select:none; }
+.card-head.collapsible:hover { background:#f9fafb; }
+.card-arr { margin-left:auto; font-size:16px; color:var(--muted); transition:transform .25s; flex-shrink:0; }
+.card-arr.closed { transform:rotate(-90deg); }
+.card-body.collapsed { display:none; }
 .menu-expand { display:none; padding:12px; }
 .menu-expand.open { display:block; }
 .menu-cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
@@ -642,8 +648,12 @@ a.hero-pill:hover {
         </div>
 
         <div class="card">
-          <div class="card-head"><span class="ch-icon">👤</span><div><div class="ch-title">Your Details</div><div class="ch-sub">Tell us who you are</div></div></div>
-          <div class="card-body">
+          <div class="card-head collapsible" onclick="toggleCard('body-details')">
+            <span class="ch-icon">👤</span>
+            <div><div class="ch-title">Your Details</div><div class="ch-sub">Tell us who you are</div></div>
+            <span class="card-arr" id="body-details-arr">▾</span>
+          </div>
+          <div class="card-body" id="body-details">
             <div class="frow">
               <div class="field" id="f-name">
                 <label>Full Name *</label>
@@ -671,8 +681,12 @@ a.hero-pill:hover {
         </div>
 
         <div class="card">
-          <div class="card-head"><span class="ch-icon">🙋</span><div><div class="ch-title">Volunteer Interest</div><div class="ch-sub">Optional — help make this Christmas special!</div></div></div>
-          <div class="card-body" style="padding-top:10px;padding-bottom:12px;">
+          <div class="card-head collapsible" onclick="toggleCard('body-volunteer')">
+            <span class="ch-icon">🙋</span>
+            <div><div class="ch-title">Volunteer Interest</div><div class="ch-sub">Optional — help make this Christmas special!</div></div>
+            <span class="card-arr" id="body-volunteer-arr">▾</span>
+          </div>
+          <div class="card-body" id="body-volunteer" style="padding-top:10px;padding-bottom:12px;">
             <div class="act-checks">
               <label class="ac"><input type="checkbox" name="exp" value="decorations"/><div class="ac-card"><span class="ac-icon">🎄</span>Decorations</div></label>
               <label class="ac"><input type="checkbox" name="exp" value="cultural"/><div class="ac-card"><span class="ac-icon">🎭</span>Cultural Program</div></label>
@@ -685,8 +699,12 @@ a.hero-pill:hover {
         </div>
 
         <div class="card">
-          <div class="card-head"><span class="ch-icon">🎟️</span><div><div class="ch-title">Food Coupons</div><div class="ch-sub">One coupon per person — used at food stalls</div></div></div>
-          <div class="card-body">
+          <div class="card-head collapsible" onclick="toggleCard('body-coupons')">
+            <span class="ch-icon">🎟️</span>
+            <div><div class="ch-title">Food Coupons</div><div class="ch-sub">One coupon per person — used at food stalls</div></div>
+            <span class="card-arr" id="body-coupons-arr">▾</span>
+          </div>
+          <div class="card-body" id="body-coupons">
             <div class="counters">
               <div class="counter">
                 <div class="counter-label">Adults<span class="counter-price">12+ yrs</span></div>
@@ -910,6 +928,13 @@ function toggleMenu() {
   const arr  = document.getElementById("menu-arr");
   const open = body.classList.toggle("open");
   arr.classList.toggle("open", open);
+}
+
+function toggleCard(bodyId) {
+  const body = document.getElementById(bodyId);
+  const arr  = document.getElementById(bodyId + "-arr");
+  const collapsed = body.classList.toggle("collapsed");
+  if (arr) arr.classList.toggle("closed", collapsed);
 }
 
 // ── Counter ───────────────────────────────────────────
