@@ -330,21 +330,19 @@ a.hero-pill:hover {
 .amt-total { font-size:32px; font-weight:900; color:#fff; letter-spacing:-1px; }
 
 /* ── ACTIVITY CHECKBOXES ─────────────────────────────── */
-.act-checks { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.act-checks { display:flex; flex-wrap:wrap; gap:6px; }
 .ac { position:relative; }
 .ac input { position:absolute; opacity:0; width:0; height:0; }
 .ac-card {
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:7px; padding:16px 6px 13px;
-  border:1.5px solid var(--border); border-radius:14px; cursor:pointer;
-  font-size:10px; font-weight:800; color:var(--muted); background:#fff; transition:all .2s;
-  text-align:center; min-height:84px; text-transform:uppercase; letter-spacing:.04em; line-height:1.3;
+  display:flex; align-items:center; gap:5px; padding:6px 11px;
+  border:1.5px solid var(--border); border-radius:99px; cursor:pointer;
+  font-size:11px; font-weight:700; color:var(--muted); background:#fff; transition:all .2s;
 }
 .ac input:checked + .ac-card {
   background:#f0fdf4; border-color:var(--grn2); color:var(--grn);
-  box-shadow:0 2px 10px rgba(46,125,50,.18);
+  box-shadow:0 2px 8px rgba(46,125,50,.15);
 }
-.ac-icon { font-size:40px; flex-shrink:0; display:block; line-height:1; }
+.ac-icon { font-size:15px; flex-shrink:0; line-height:1; }
 
 /* ── UPI SECTION ─────────────────────────────────────── */
 .upi-apps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0; }
@@ -673,6 +671,20 @@ a.hero-pill:hover {
         </div>
 
         <div class="card">
+          <div class="card-head"><span class="ch-icon">🙋</span><div><div class="ch-title">Volunteer Interest</div><div class="ch-sub">Optional — help make this Christmas special!</div></div></div>
+          <div class="card-body" style="padding-top:10px;padding-bottom:12px;">
+            <div class="act-checks">
+              <label class="ac"><input type="checkbox" name="exp" value="decorations"/><div class="ac-card"><span class="ac-icon">🎄</span>Decorations</div></label>
+              <label class="ac"><input type="checkbox" name="exp" value="cultural"/><div class="ac-card"><span class="ac-icon">🎭</span>Cultural Program</div></label>
+              <label class="ac"><input type="checkbox" name="exp" value="games"/><div class="ac-card"><span class="ac-icon">⭐</span>Star & Illuminations</div></label>
+              <label class="ac"><input type="checkbox" name="exp" value="photography"/><div class="ac-card"><span class="ac-icon">📸</span>Photography</div></label>
+              <label class="ac"><input type="checkbox" name="exp" value="santa"/><div class="ac-card"><span class="ac-icon">🎁</span>Christmas Market</div></label>
+              <label class="ac"><input type="checkbox" name="exp" value="volunteer"/><div class="ac-card"><span class="ac-icon">🎤</span>General Volunteer</div></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
           <div class="card-head"><span class="ch-icon">🎟️</span><div><div class="ch-title">Food Coupons</div><div class="ch-sub">One coupon per person — used at food stalls</div></div></div>
           <div class="card-body">
             <div class="counters">
@@ -712,20 +724,6 @@ a.hero-pill:hover {
 
       <!-- ── Panel 2 ─── -->
       <div class="panel" id="panel2">
-
-        <div class="card">
-          <div class="card-head"><span class="ch-icon">🙋</span><div><div class="ch-title">Volunteer Interest</div><div class="ch-sub">Optional — help make this Christmas special!</div></div></div>
-          <div class="card-body">
-            <div class="act-checks">
-              <label class="ac"><input type="checkbox" name="exp" value="decorations"/><div class="ac-card"><span class="ac-icon">🎄</span>Decorations</div></label>
-              <label class="ac"><input type="checkbox" name="exp" value="cultural"/><div class="ac-card"><span class="ac-icon">🎭</span>Cultural Program</div></label>
-              <label class="ac"><input type="checkbox" name="exp" value="games"/><div class="ac-card"><span class="ac-icon">⭐</span>Star Making & Illuminations</div></label>
-              <label class="ac"><input type="checkbox" name="exp" value="photography"/><div class="ac-card"><span class="ac-icon">📸</span>Photography</div></label>
-              <label class="ac"><input type="checkbox" name="exp" value="santa"/><div class="ac-card"><span class="ac-icon">🎁</span>Christmas Market Help</div></label>
-              <label class="ac"><input type="checkbox" name="exp" value="volunteer"/><div class="ac-card"><span class="ac-icon">🎤</span>General Volunteer</div></label>
-            </div>
-          </div>
-        </div>
 
         <div class="card">
           <div class="card-head"><span class="ch-icon">💳</span><div><div class="ch-title">Pay via UPI</div><div class="ch-sub">Scan QR or copy UPI ID — pay from any app</div></div></div>
