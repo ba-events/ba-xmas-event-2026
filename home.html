@@ -944,32 +944,32 @@ function toggleCard(bodyId) {
 
 // ── Counter ───────────────────────────────────────────
 function adjustCount(id, delta) {
-  const el   = document.getElementById(id);
-  const min  = 0;
-  const val  = Math.min(20, Math.max(min, (parseInt(el.value) || min) + delta));
-  el.value   = val;
-  document.getElementById(id + "-lbl").textContent = val;
   const type = id === "inp-adults" ? "adults" : "kids";
-  // Preserve veg count, clamp to new total; fill rest as nonveg
-  const veg = Math.min(meals[type].veg, val);
-  meals[type] = { veg, nonveg: val - veg };
+  if (delta > 0) {
+    meals[type].nonveg = Math.min(20, meals[type].nonveg + 1);
+  } else {
+    if (meals[type].nonveg > 0) meals[type].nonveg--;
+    else meals[type].veg = Math.max(0, meals[type].veg - 1);
+  }
+  const total = meals[type].nonveg + meals[type].veg;
+  document.getElementById(id).value = total;
+  document.getElementById(id + "-lbl").textContent = total;
   renderMeals(type);
 }
 
-// ── Meal split counters ───────────────────────────────
+// ── Meal split counters (independent, additive) ───────
 function adjustMealSplit(type, meal, delta) {
-  const total = parseInt(document.getElementById('inp-' + type).value, 10) || 0;
-  const other = meal === 'nonveg' ? 'veg' : 'nonveg';
-  const newVal = Math.min(total, Math.max(0, meals[type][meal] + delta));
-  meals[type][meal]  = newVal;
-  meals[type][other] = total - newVal;
+  meals[type][meal] = Math.max(0, meals[type][meal] + delta);
+  const total = meals[type].nonveg + meals[type].veg;
+  document.getElementById('inp-' + type).value = total;
+  document.getElementById('inp-' + type + '-lbl').textContent = total;
   renderMeals(type);
 }
 
 function renderMeals(type) {
-  const count = parseInt(document.getElementById('inp-' + type).value, 10) || 0;
+  const total = meals[type].nonveg + meals[type].veg;
   const container = document.getElementById('meal-rows-' + type);
-  if (count === 0) { container.innerHTML = ''; calcAmount(); return; }
+  if (total === 0) { container.innerHTML = ''; calcAmount(); return; }
   const nv = meals[type].nonveg, vg = meals[type].veg;
   const nvP = nv * PRICES[type].nonveg, vgP = vg * PRICES[type].veg;
   container.innerHTML =
@@ -1020,7 +1020,7 @@ function calcAmount() {
   document.getElementById("pay-amount-2").textContent  = "₹" + total;
   const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
   document.getElementById("upi-id-text").textContent = UPI_ID;
-  const totalPeople = adults + kids;
+  const totalPeople = meals.adults.nonveg + meals.adults.veg + meals.kids.nonveg + meals.kids.veg;
   const pill = document.getElementById("total-pill");
   if (totalPeople > 0) {
     document.getElementById("total-count").textContent = totalPeople;
