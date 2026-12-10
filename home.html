@@ -727,10 +727,13 @@ a.hero-pill:hover {
                 <div id="meal-rows-kids"></div>
               </div>
             </div>
+            <div id="total-pill" style="display:none;text-align:center;margin:10px 0 2px;">
+              <span style="background:var(--grn2);color:#fff;border-radius:99px;padding:5px 18px;font-size:12px;font-weight:800;letter-spacing:.03em;">Total: <span id="total-count">0</span> person(s)</span>
+            </div>
             <div class="amt-box">
               <div class="amt-left">
                 <div class="amt-lbl">Total to Pay</div>
-                <div class="amt-breakdown" id="amt-breakdown">1 adult × ₹800</div>
+                <div class="amt-breakdown" id="amt-breakdown">—</div>
               </div>
               <div class="amt-total" id="amt-total">₹800</div>
             </div>
@@ -882,7 +885,7 @@ const PRICES = {
 
 // ── State ─────────────────────────────────────────────
 let formData = {};
-let meals    = { adults: { nonveg: 1, veg: 0 }, kids: { nonveg: 0, veg: 0 } };
+let meals    = { adults: { nonveg: 0, veg: 0 }, kids: { nonveg: 0, veg: 0 } };
 
 // ── Init ──────────────────────────────────────────────
 addEventListener("DOMContentLoaded", () => {
@@ -942,7 +945,7 @@ function toggleCard(bodyId) {
 // ── Counter ───────────────────────────────────────────
 function adjustCount(id, delta) {
   const el   = document.getElementById(id);
-  const min  = id === "inp-adults" ? 1 : 0;
+  const min  = 0;
   const val  = Math.min(20, Math.max(min, (parseInt(el.value) || min) + delta));
   el.value   = val;
   document.getElementById(id + "-lbl").textContent = val;
@@ -1017,6 +1020,14 @@ function calcAmount() {
   document.getElementById("pay-amount-2").textContent  = "₹" + total;
   const upiStr = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + total.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Jingle Bells 2026");
   document.getElementById("upi-id-text").textContent = UPI_ID;
+  const totalPeople = adults + kids;
+  const pill = document.getElementById("total-pill");
+  if (totalPeople > 0) {
+    document.getElementById("total-count").textContent = totalPeople;
+    pill.style.display = "block";
+  } else {
+    pill.style.display = "none";
+  }
 }
 
 function generateQR() {
@@ -1055,8 +1066,9 @@ function goToPayment() {
     if (first) { first.scrollIntoView({behavior:"smooth",block:"center"}); const inp = first.querySelector("input"); if (inp) setTimeout(()=>inp.focus(),350); }
     return;
   }
-  const fAdults = parseInt(document.getElementById("inp-adults").value) || 1;
+  const fAdults = parseInt(document.getElementById("inp-adults").value) || 0;
   const fKids   = parseInt(document.getElementById("inp-kids").value)   || 0;
+  if (fAdults === 0 && fKids === 0) { toast("Please add at least 1 person"); return; }
   formData = {
     name, flat: normalizeFlat(flat), phone, email: email || "",
     adults: fAdults, kids: fKids,
