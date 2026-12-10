@@ -701,7 +701,7 @@ a.hero-pill:hover {
         <div class="card">
           <div class="card-head collapsible" onclick="toggleCard('body-coupons')">
             <span class="ch-icon">🎟️</span>
-            <div><div class="ch-title">Food Coupons</div><div class="ch-sub">One coupon per person — used at food stalls</div></div>
+            <div><div class="ch-title">Food Coupons</div><div class="ch-sub">Adults: NV ₹850 | VG ₹700 &nbsp;·&nbsp; Kids: NV ₹600 | VG ₹450</div></div>
             <span class="card-arr" id="body-coupons-arr">▾</span>
           </div>
           <div class="card-body" id="body-coupons">
@@ -710,8 +710,8 @@ a.hero-pill:hover {
                 <div class="counter-label">Adults<span class="counter-price">12+ yrs</span></div>
                 <div class="counter-ctrl">
                   <button class="cnt-btn" onclick="adjustCount('inp-adults',-1)" aria-label="Decrease adults">−</button>
-                  <span class="cnt-num" id="inp-adults-lbl">1</span>
-                  <input type="hidden" id="inp-adults" value="1"/>
+                  <span class="cnt-num" id="inp-adults-lbl">0</span>
+                  <input type="hidden" id="inp-adults" value="0"/>
                   <button class="cnt-btn" onclick="adjustCount('inp-adults',1)"  aria-label="Increase adults">+</button>
                 </div>
                 <div id="meal-rows-adults"></div>
