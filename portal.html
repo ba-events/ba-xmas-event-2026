@@ -1305,36 +1305,35 @@ function deduplicateWishes(wishes) {
   return Array.from(map.values());
 }
 
-function loadSantaWishes() {
+async function loadSantaWishes() {
   const btn = document.querySelector('.sd-btn-load');
   btn.textContent = '⏳ Loading…';
   btn.disabled = true;
   document.getElementById('sd-status').textContent = 'Fetching from SantaWishes sheet…';
   document.getElementById('sd-cards').innerHTML = '';
 
-  api({ action: 'santawishes' }, function(res) {
-    btn.textContent = '↻ Load Participants';
-    btn.disabled = false;
-    if (!res.ok || !res.wishes) {
-      document.getElementById('sd-status').textContent = '❌ Error: ' + (res.message || 'Unknown error');
-      return;
-    }
-    const raw = res.wishes.length;
-    sdWishes = deduplicateWishes(res.wishes);
-    const dupes = raw - sdWishes.length;
-    const n = sdWishes.length;
-    const badge = document.getElementById('sd-count');
-    badge.textContent = n + ' participant' + (n !== 1 ? 's' : '');
-    badge.style.display = '';
-    document.getElementById('sd-ts').textContent = 'Loaded at ' + new Date().toLocaleTimeString();
-    document.getElementById('sd-run-btn').disabled = n < 2;
-    let status = n < 2
-      ? '⚠️ Need at least 2 participants to run the draw.'
-      : '✅ Ready! Click "Run the Draw" to generate pairings.';
-    if (dupes > 0) status = '⚠️ ' + dupes + ' duplicate entr' + (dupes === 1 ? 'y' : 'ies') + ' removed (kept latest). ' + status;
-    document.getElementById('sd-status').textContent = status;
-    sdPairs = [];
-  });
+  const res = await api({ action: 'santawishes' });
+  btn.textContent = '↻ Load Participants';
+  btn.disabled = false;
+  if (!res || !res.ok || !res.wishes) {
+    document.getElementById('sd-status').textContent = '❌ Error: ' + (res && res.message ? res.message : 'No response from server');
+    return;
+  }
+  const raw = res.wishes.length;
+  sdWishes = deduplicateWishes(res.wishes);
+  const dupes = raw - sdWishes.length;
+  const n = sdWishes.length;
+  const badge = document.getElementById('sd-count');
+  badge.textContent = n + ' participant' + (n !== 1 ? 's' : '');
+  badge.style.display = '';
+  document.getElementById('sd-ts').textContent = 'Loaded at ' + new Date().toLocaleTimeString();
+  document.getElementById('sd-run-btn').disabled = n < 2;
+  let status = n < 2
+    ? '⚠️ Need at least 2 participants to run the draw.'
+    : '✅ Ready! Click "Run the Draw" to generate pairings.';
+  if (dupes > 0) status = '⚠️ ' + dupes + ' duplicate entr' + (dupes === 1 ? 'y' : 'ies') + ' removed (kept latest). ' + status;
+  document.getElementById('sd-status').textContent = status;
+  sdPairs = [];
 }
 
 function fisherYates(arr) {
