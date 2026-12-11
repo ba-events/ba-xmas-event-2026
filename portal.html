@@ -1421,9 +1421,14 @@ function renderDrawResults() {
         </div>
       </div>
       <div class="sd-wa-wrap">
-        <div class="sd-wa-label">📱 WhatsApp Message Template</div>
-        <div class="sd-wa-msg" id="${msgId}">${esc(msg)}</div>
-        <button class="sd-copy-btn" id="${btnId}" onclick="copySantaMsg(${idx})">📋 Copy Message</button>
+        <div class="sd-wa-label" onclick="toggleWaMsg('${msgId}')" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+          <span>📱 WhatsApp Message Template</span>
+          <span id="${msgId}-arr" style="font-size:13px;color:#aaa;transform:rotate(-90deg);transition:transform .2s;display:inline-block;">▾</span>
+        </div>
+        <div id="${msgId}" style="display:none;">
+          <div class="sd-wa-msg">${esc(msg)}</div>
+          <button class="sd-copy-btn" id="${btnId}" onclick="copySantaMsg(${idx})">📋 Copy Message</button>
+        </div>
       </div>`;
     container.appendChild(card);
   });
@@ -1431,6 +1436,14 @@ function renderDrawResults() {
 
 function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleWaMsg(msgId) {
+  const body = document.getElementById(msgId);
+  const arr  = document.getElementById(msgId + '-arr');
+  const open = body.style.display === 'none';
+  body.style.display = open ? '' : 'none';
+  arr.style.transform = open ? 'rotate(0deg)' : 'rotate(-90deg)';
 }
 
 function copySantaMsg(idx) {
