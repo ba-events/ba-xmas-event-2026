@@ -1295,6 +1295,16 @@ function beep(ok) {
 let sdWishes = [];
 let sdPairs  = [];
 
+function deduplicateWishes(wishes) {
+  const map = new Map();
+  wishes.forEach(function(w) {
+    // key: unit + kidName (normalised) — last entry wins (most recent timestamp)
+    var key = w.unit.trim().toLowerCase() + '|' + w.kidName.trim().toLowerCase();
+    map.set(key, w);
+  });
+  return Array.from(map.values());
+}
+
 function loadSantaWishes() {
   const btn = document.querySelector('.sd-btn-load');
   btn.textContent = '⏳ Loading…';
@@ -1309,34 +1319,46 @@ function loadSantaWishes() {
       document.getElementById('sd-status').textContent = '❌ Error: ' + (res.message || 'Unknown error');
       return;
     }
-    sdWishes = res.wishes;
+    const raw = res.wishes.length;
+    sdWishes = deduplicateWishes(res.wishes);
+    const dupes = raw - sdWishes.length;
     const n = sdWishes.length;
     const badge = document.getElementById('sd-count');
     badge.textContent = n + ' participant' + (n !== 1 ? 's' : '');
     badge.style.display = '';
     document.getElementById('sd-ts').textContent = 'Loaded at ' + new Date().toLocaleTimeString();
     document.getElementById('sd-run-btn').disabled = n < 2;
-    document.getElementById('sd-status').textContent = n < 2
+    let status = n < 2
       ? '⚠️ Need at least 2 participants to run the draw.'
       : '✅ Ready! Click "Run the Draw" to generate pairings.';
+    if (dupes > 0) status = '⚠️ ' + dupes + ' duplicate entr' + (dupes === 1 ? 'y' : 'ies') + ' removed (kept latest). ' + status;
+    document.getElementById('sd-status').textContent = status;
     sdPairs = [];
   });
 }
 
-function runDerangement(arr) {
-  // Fisher-Yates shuffle then fix derangement by swapping any fixed points
+function fisherYates(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] === arr[i]) {
-      const swap = (i + 1) % a.length;
-      [a[i], a[swap]] = [a[swap], a[i]];
-    }
-  }
   return a;
+}
+
+function runConstrainedDraw(givers) {
+  // Retry random shuffles until: no self-pairing AND no same-unit pairing
+  const MAX = 3000;
+  for (let attempt = 0; attempt < MAX; attempt++) {
+    const recipients = fisherYates(givers);
+    let ok = true;
+    for (let i = 0; i < givers.length; i++) {
+      const sameUnit = givers[i].unit.trim().toLowerCase() === recipients[i].unit.trim().toLowerCase();
+      if (recipients[i] === givers[i] || sameUnit) { ok = false; break; }
+    }
+    if (ok) return { ok: true, recipients };
+  }
+  return { ok: false };
 }
 
 function waMessage(giver, recipient) {
@@ -1368,8 +1390,13 @@ function waMessage(giver, recipient) {
 
 function runSantaDraw() {
   if (sdWishes.length < 2) return;
-  const recipients = runDerangement(sdWishes);
-  sdPairs = sdWishes.map((giver, i) => ({ giver, recipient: recipients[i] }));
+  const result = runConstrainedDraw(sdWishes);
+  if (!result.ok) {
+    document.getElementById('sd-status').textContent =
+      '❌ Could not find a valid draw after 3000 attempts. This usually happens when one unit has too many participants relative to the total. Please check the participant list.';
+    return;
+  }
+  sdPairs = sdWishes.map((giver, i) => ({ giver, recipient: result.recipients[i] }));
   renderDrawResults();
   document.getElementById('sd-status').textContent = '🎉 Draw complete! ' + sdPairs.length + ' pairs generated. Review and send WA messages below.';
 }
