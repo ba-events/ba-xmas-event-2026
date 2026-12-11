@@ -62,6 +62,7 @@ function doGet(e) {
   else if (action === "checksantaname") result = checkSantaName(e.parameter.codename);
   else if (action === "santaregister")  result = submitSantaRegistration(e.parameter);
   else if (action === "santacount")     result = getSantaCount();
+  else if (action === "santawishes")    result = getSantaWishes();
   else if (action === "hdccount")       result = getHDCCount();
   else if (action === "dinnercount")    result = getDinnerCount();
   else if (pin !== CFG.SCANNER_PIN) result = { ok: false, message: "Invalid PIN" };
@@ -605,6 +606,28 @@ function getSantaCount() {
     return { ok: true, count: sheet.getLastRow() - 1 };
   } catch(e) {
     return { ok: true, count: 0 };
+  }
+}
+
+function getSantaWishes() {
+  try {
+    const ss    = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("SantaWishes");
+    if (!sheet || sheet.getLastRow() < 2) return { ok: true, wishes: [] };
+    const data = sheet.getDataRange().getValues().slice(1);
+    const wishes = data.map(r => ({
+      parentName: String(r[1] || "").trim(),
+      unit:       String(r[2] || "").trim(),
+      phone:      String(r[3] || "").trim(),
+      kidName:    String(r[4] || "").trim(),
+      codeName:   String(r[5] || "").trim(),
+      age:        String(r[6] || "").trim(),
+      wish:       String(r[7] || "").trim(),
+      details:    String(r[8] || "").trim(),
+    })).filter(w => w.parentName && w.kidName);
+    return { ok: true, wishes };
+  } catch(e) {
+    return { ok: false, message: e.message };
   }
 }
 
