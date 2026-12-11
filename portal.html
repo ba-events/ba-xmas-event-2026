@@ -1361,8 +1361,6 @@ function runConstrainedDraw(givers) {
 }
 
 function waMessage(giver, recipient) {
-  const name    = recipient.codeName || recipient.kidName;
-  const details = recipient.details  ? '\nDetails: ' + recipient.details : '';
   return [
     '🎄 *Jingle Bells 2026 — Secret Santa Club* 🎅',
     '',
@@ -1370,21 +1368,18 @@ function waMessage(giver, recipient) {
     '',
     'Thank you so much for joining the Secret Santa Club at Birla Alokya! Your enthusiasm makes this festival truly magical for our little ones. 🌟',
     '',
-    '*Your Secret Friend:*',
-    '👦 Child: ' + recipient.kidName,
-    '⭐ Secret Name: *' + name + '*',
-    '🎂 Age: ' + recipient.age + ' yrs',
+    '*Your Secret Friend\'s Wish:*',
+    '🌟 Wish: ' + recipient.wish,
+    recipient.details ? '📝 Details: ' + recipient.details : null,
     '',
-    '🎁 Wish: ' + recipient.wish + details,
-    '',
-    '📌 Buy a gift *up to ₹500* and label it with the Secret Name: *' + name + '*',
+    '📌 Buy a gift *up to ₹500* for your secret friend!',
     '📦 Gift Handover: *19th Dec 2026 — Carnival Day*',
     '',
     '🤫 Keep your Secret Santa identity hidden until the big reveal!',
     '',
     'Merry Christmas & Happy Holidays! 🎄',
     '— Birla Alokya Christmas Committee',
-  ].join('\n');
+  ].filter(function(l) { return l !== null; }).join('\n');
 }
 
 function runSantaDraw() {
