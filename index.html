@@ -785,11 +785,11 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
         <div class="tnc-scroll-hint" id="ss-scroll-hint"><span class="tnc-scroll-text">scroll to read</span><span class="tnc-scroll-arrow">▼</span></div>
         </div>
         <label class="hdc-tnc-accept">
-          <input type="checkbox" id="ss-tnc-check" onchange="document.getElementById('ss-tnc-btn').disabled=!this.checked"/>
+          <input type="checkbox" id="ss-tnc-check" disabled/>
           I have read and understood how Secret Santa works, and I agree to participate in the gift exchange.
         </label>
         <div class="ss-nav">
-          <button class="ss-btn-next" id="ss-tnc-btn" onclick="santaGoTo(1)" disabled>I Understand — Let's Register! →</button>
+          <div style="width:100%;background:#fee2e2;border:1.5px solid #fca5a5;border-radius:12px;padding:14px;text-align:center;font-size:14px;font-weight:800;color:#c0392b;">🔒 Registrations are closed</div>
         </div>
       </div>
 
