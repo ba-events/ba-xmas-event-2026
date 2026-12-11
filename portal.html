@@ -1471,27 +1471,13 @@ function toggleWaMsg(msgId) {
   arr.style.transform = open ? 'rotate(0deg)' : 'rotate(-90deg)';
 }
 
-function copySantaMsg(idx) {
-  const msg = waMessage(sdPairs[idx].giver, sdPairs[idx].recipient);
-  const btn = document.getElementById('sd-copy-' + idx);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(msg).then(function() {
-      btn.textContent = '✅ Copied!';
-      btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = '📋 Copy Message'; btn.classList.remove('copied'); }, 2000);
-    });
-  } else {
-    const ta = document.createElement('textarea');
-    ta.value = msg;
-    ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    btn.textContent = '✅ Copied!';
-    btn.classList.add('copied');
-    setTimeout(function() { btn.textContent = '📋 Copy Message'; btn.classList.remove('copied'); }, 2000);
-  }
+function sendSantaWa(idx) {
+  const giver = sdPairs[idx].giver;
+  const msg   = waMessage(giver, sdPairs[idx].recipient);
+  const phone = String(giver.phone || '').replace(/\D/g, '');
+  const intl  = phone.length === 10 ? '91' + phone : phone;
+  const url   = 'https://api.whatsapp.com/send?phone=' + intl + '&text=' + encodeURIComponent(msg);
+  openWhatsApp(url);
 }
 </script>
 </body>
