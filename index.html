@@ -628,7 +628,7 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
       </div>
 
       <!-- TILE 3: Secret Santa Club -->
-      <div class="hub-tile tile-santa" id="tile-santa" style="cursor:default;opacity:.75;" role="img">
+      <div class="hub-tile tile-santa" id="tile-santa" onclick="tileClick('santa')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')tileClick('santa')">
         <div class="santa-img-wrap">
           <img src="santa-tile.png" alt="Secret Santa"/>
         </div>
@@ -636,7 +636,7 @@ a.hub-pill:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255
           <h2 class="hub-tile-title">Join Secret Santa Club</h2>
           <p class="hub-tile-desc">Register your family, share your little ones' Christmas wishes, and be part of a magical gift exchange this season!</p>
           <div class="santa-count-badge" id="santa-count-badge" style="display:none">🎁 <strong id="santa-count-num">0</strong>&nbsp;Secret Friends already joined!</div>
-          <div class="hub-tile-cta" style="background:rgba(0,0,0,.35);pointer-events:none;">🔒 Registrations are closed</div>
+          <div class="hub-tile-cta">View Details <span>→</span></div>
         </div>
       </div>
 
