@@ -654,6 +654,18 @@ tr:hover td { background: var(--brand-bg); }
   </div>
 </div>
 
+<!-- SANTA'S MAGICAL DRAW -->
+<div class="panel" id="panel-santadraw">
+  <div class="sd-toolbar">
+    <button class="sd-btn sd-btn-load" onclick="loadSantaWishes()">↻ Load Participants</button>
+    <span class="sd-badge" id="sd-count" style="display:none">0 participants</span>
+    <span class="sd-ts" id="sd-ts"></span>
+    <button class="sd-btn sd-btn-draw" id="sd-run-btn" onclick="runSantaDraw()" disabled>🎲 Run the Draw</button>
+  </div>
+  <div id="sd-status" style="font-size:13px;color:#888;margin-bottom:12px;"></div>
+  <div class="sd-cards" id="sd-cards"></div>
+</div>
+
 <!-- Approve modal -->
 <div class="modal-bg" id="modal" style="display:none">
   <div class="modal">
@@ -1275,6 +1287,152 @@ function beep(ok) {
     g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);
     o.start(); o.stop(ctx.currentTime+.35);
   } catch(_) {}
+}
+
+/* ═══════════════════════════════════════════
+   SANTA'S MAGICAL DRAW
+   ════════════════════════════════════════ */
+let sdWishes = [];
+let sdPairs  = [];
+
+function loadSantaWishes() {
+  const btn = document.querySelector('.sd-btn-load');
+  btn.textContent = '⏳ Loading…';
+  btn.disabled = true;
+  document.getElementById('sd-status').textContent = 'Fetching from SantaWishes sheet…';
+  document.getElementById('sd-cards').innerHTML = '';
+
+  api({ action: 'santawishes' }, function(res) {
+    btn.textContent = '↻ Load Participants';
+    btn.disabled = false;
+    if (!res.ok || !res.wishes) {
+      document.getElementById('sd-status').textContent = '❌ Error: ' + (res.message || 'Unknown error');
+      return;
+    }
+    sdWishes = res.wishes;
+    const n = sdWishes.length;
+    const badge = document.getElementById('sd-count');
+    badge.textContent = n + ' participant' + (n !== 1 ? 's' : '');
+    badge.style.display = '';
+    document.getElementById('sd-ts').textContent = 'Loaded at ' + new Date().toLocaleTimeString();
+    document.getElementById('sd-run-btn').disabled = n < 2;
+    document.getElementById('sd-status').textContent = n < 2
+      ? '⚠️ Need at least 2 participants to run the draw.'
+      : '✅ Ready! Click "Run the Draw" to generate pairings.';
+    sdPairs = [];
+  });
+}
+
+function runDerangement(arr) {
+  // Fisher-Yates shuffle then fix derangement by swapping any fixed points
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === arr[i]) {
+      const swap = (i + 1) % a.length;
+      [a[i], a[swap]] = [a[swap], a[i]];
+    }
+  }
+  return a;
+}
+
+function waMessage(giver, recipient) {
+  const name    = recipient.codeName || recipient.kidName;
+  const details = recipient.details  ? '\nDetails: ' + recipient.details : '';
+  return [
+    '🎄 *Jingle Bells 2026 — Secret Santa Club* 🎅',
+    '',
+    'Dear ' + giver.parentName + ',',
+    '',
+    'Thank you so much for joining the Secret Santa Club at Birla Alokya! Your enthusiasm makes this festival truly magical for our little ones. 🌟',
+    '',
+    '*Your Secret Friend:*',
+    '👦 Child: ' + recipient.kidName,
+    '⭐ Secret Name: *' + name + '*',
+    '🎂 Age: ' + recipient.age + ' yrs',
+    '',
+    '🎁 Wish: ' + recipient.wish + details,
+    '',
+    '📌 Buy a gift *up to ₹500* and label it with the Secret Name: *' + name + '*',
+    '📦 Gift Handover: *19th Dec 2026 — Carnival Day*',
+    '',
+    '🤫 Keep your Secret Santa identity hidden until the big reveal!',
+    '',
+    'Merry Christmas & Happy Holidays! 🎄',
+    '— Birla Alokya Christmas Committee',
+  ].join('\n');
+}
+
+function runSantaDraw() {
+  if (sdWishes.length < 2) return;
+  const recipients = runDerangement(sdWishes);
+  sdPairs = sdWishes.map((giver, i) => ({ giver, recipient: recipients[i] }));
+  renderDrawResults();
+  document.getElementById('sd-status').textContent = '🎉 Draw complete! ' + sdPairs.length + ' pairs generated. Review and send WA messages below.';
+}
+
+function renderDrawResults() {
+  const container = document.getElementById('sd-cards');
+  container.innerHTML = '';
+  sdPairs.forEach((pair, idx) => {
+    const { giver, recipient } = pair;
+    const msg = waMessage(giver, recipient);
+    const msgId = 'sd-msg-' + idx;
+    const btnId = 'sd-copy-' + idx;
+    const card = document.createElement('div');
+    card.className = 'sd-card';
+    card.innerHTML = `
+      <div class="sd-card-top">
+        <div class="sd-giver">
+          <div class="sd-role gives">🎁 Gives Gift To</div>
+          <div class="sd-name">${esc(giver.parentName)}</div>
+          <div class="sd-meta">🏠 Unit ${esc(giver.unit)}<br>📞 ${esc(giver.phone)}</div>
+        </div>
+        <div class="sd-arrow">→</div>
+        <div class="sd-recipient">
+          <div class="sd-role gets">🎄 Gift Recipient</div>
+          <div class="sd-name">${esc(recipient.kidName)} <span style="font-size:11px;color:#888;">(⭐${esc(recipient.codeName)})</span></div>
+          <div class="sd-meta">🎂 Age: <strong>${esc(recipient.age)} yrs</strong><br>👨‍👩‍👦 Parent: ${esc(recipient.parentName)} · Unit ${esc(recipient.unit)}</div>
+          <div class="sd-wish">🌟 <strong>Wish:</strong> ${esc(recipient.wish)}${recipient.details ? '<br>📝 ' + esc(recipient.details) : ''}</div>
+        </div>
+      </div>
+      <div class="sd-wa-wrap">
+        <div class="sd-wa-label">📱 WhatsApp Message Template</div>
+        <div class="sd-wa-msg" id="${msgId}">${esc(msg)}</div>
+        <button class="sd-copy-btn" id="${btnId}" onclick="copySantaMsg(${idx})">📋 Copy Message</button>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function copySantaMsg(idx) {
+  const msg = waMessage(sdPairs[idx].giver, sdPairs[idx].recipient);
+  const btn = document.getElementById('sd-copy-' + idx);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(function() {
+      btn.textContent = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = '📋 Copy Message'; btn.classList.remove('copied'); }, 2000);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = msg;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = '📋 Copy Message'; btn.classList.remove('copied'); }, 2000);
+  }
 }
 </script>
 </body>
