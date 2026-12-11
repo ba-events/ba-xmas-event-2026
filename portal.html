@@ -1329,6 +1329,27 @@ async function loadSantaWishes() {
   badge.style.display = '';
   document.getElementById('sd-ts').textContent = 'Loaded at ' + new Date().toLocaleTimeString();
   document.getElementById('sd-run-btn').disabled = n < 2;
+
+  // Odd/even participant notice
+  const notice = document.getElementById('sd-notice');
+  if (n > 0) {
+    if (n % 2 !== 0) {
+      notice.style.display = '';
+      notice.innerHTML = '<div style="background:#fef9c3;border:1.5px solid #fcd34d;border-radius:12px;padding:12px 16px;font-size:13px;color:#92400e;line-height:1.6;">'
+        + '<strong>⚠️ Odd number of participants (' + n + ')</strong><br>'
+        + 'In this draw every participant gives <em>and</em> receives exactly one gift — odd numbers are supported. '
+        + 'However, if you intended symmetric pair exchange (A↔B), one person would be left unpaired. '
+        + 'Consider adding or removing one participant if pairs were the intent.</div>';
+    } else {
+      notice.style.display = '';
+      notice.innerHTML = '<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:12px 16px;font-size:13px;color:#166534;line-height:1.6;">'
+        + '<strong>✅ ' + n + ' participants — ' + (n / 2) + ' gift exchanges</strong><br>'
+        + 'Even count. Everyone gives and receives exactly one gift.</div>';
+    }
+  } else {
+    notice.style.display = 'none';
+  }
+
   let status = n < 2
     ? '⚠️ Need at least 2 participants to run the draw.'
     : '✅ Ready! Click "Run the Draw" to generate pairings.';
