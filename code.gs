@@ -833,3 +833,24 @@ function exportAttendanceCsv() {
   const file = DriveApp.createFile("attendance_" + ts + ".csv", csv, MimeType.CSV);
   SpreadsheetApp.getUi().alert("Saved to Drive: " + file.getName());
 }
+
+// ── ONE-TIME UTILITY — run once from GAS editor, do not deploy ──
+function markWATemplateCompleted() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("SantaWishes");
+  if (!sheet) { SpreadsheetApp.getUi().alert("SantaWishes sheet not found"); return; }
+
+  // Find the WA_Template column by header name
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const colIdx  = headers.findIndex(h => String(h).trim().toLowerCase() === "wa_template");
+  if (colIdx === -1) { SpreadsheetApp.getUi().alert("Column 'WA_Template' not found in row 1"); return; }
+
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) { SpreadsheetApp.getUi().alert("No data rows found"); return; }
+
+  const colNum  = colIdx + 1; // 1-indexed
+  const numRows = lastRow - 1;
+  const values  = Array(numRows).fill(["completed - 12/12"]);
+  sheet.getRange(2, colNum, numRows, 1).setValues(values);
+  SpreadsheetApp.getUi().alert("Done — marked " + numRows + " rows as 'completed - 12/12'");
+}
+
