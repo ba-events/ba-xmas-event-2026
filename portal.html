@@ -1427,6 +1427,7 @@ function runSantaDraw() {
     return;
   }
   sdPairs = sdWishes.map((giver, i) => ({ giver, recipient: result.recipients[i] }));
+  document.getElementById('sd-save-btn').disabled = false;
   renderDrawResults();
   document.getElementById('sd-status').textContent = '🎉 Draw complete! ' + sdPairs.length + ' pairs generated. Review and send WA messages below.';
 }
@@ -1483,6 +1484,55 @@ function toggleWaMsg(msgId) {
   const open = body.style.display === 'none';
   body.style.display = open ? '' : 'none';
   arr.style.transform = open ? 'rotate(0deg)' : 'rotate(-90deg)';
+}
+
+async function saveSantaMappingToSheet() {
+  const pin = requirePin();
+  if (!pin) return;
+  const btn = document.getElementById('sd-save-btn');
+  btn.textContent = '⏳ Saving…';
+  btn.disabled = true;
+  const payload = sdPairs.map(p => ({
+    giverUnit:           p.giver.unit,
+    giverKid:            p.giver.kidName,
+    recipientKidName:    p.recipient.kidName,
+    recipientCodeName:   p.recipient.codeName,
+    recipientParentName: p.recipient.parentName,
+    recipientUnit:       p.recipient.unit,
+  }));
+  const res = await api({ action: 'savemapping', pairs: JSON.stringify(payload), pin });
+  btn.textContent = '💾 Update Secret Santa Mapping';
+  btn.disabled = false;
+  if (!res || !res.ok) {
+    toast('Save failed: ' + (res && res.message ? res.message : 'No response'));
+    return;
+  }
+  toast('✅ Mapping saved — ' + res.updated + ' of ' + res.total + ' rows updated');
+  document.getElementById('sd-map-ts').textContent = 'Saved at ' + new Date().toLocaleTimeString();
+}
+
+async function loadSantaMappingFromSheet() {
+  const btn = document.querySelector('.sd-btn-loadmap');
+  btn.textContent = '⏳ Loading…';
+  btn.disabled = true;
+  const res = await api({ action: 'loadmapping' });
+  btn.textContent = '📂 Load Secret Santa Mapping';
+  btn.disabled = false;
+  if (!res || !res.ok) {
+    toast('Load failed: ' + (res && res.message ? res.message : 'No response'));
+    return;
+  }
+  if (!res.pairs || res.pairs.length === 0) {
+    toast('No saved mapping found in sheet');
+    return;
+  }
+  sdPairs = res.pairs;
+  document.getElementById('sd-save-btn').disabled = false;
+  document.getElementById('sd-cards').innerHTML = '';
+  const drawAt = res.drawAt ? new Date(res.drawAt).toLocaleString() : 'unknown';
+  document.getElementById('sd-map-ts').textContent = 'Draw run: ' + drawAt;
+  document.getElementById('sd-status').textContent = '📂 Loaded ' + sdPairs.length + ' pairs from saved mapping.';
+  renderDrawResults();
 }
 
 function sendSantaWa(idx) {
