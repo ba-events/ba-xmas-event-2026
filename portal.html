@@ -91,6 +91,9 @@ header .pin-tag { font-size: 11px; background: rgba(255,255,255,.18); border: 1p
 .sd-btn-load { background:#f5efe0; color:#2d5a16; border:1.5px solid #c8b88a; }
 .sd-btn-draw { background:linear-gradient(135deg,#c0392b,#e53935); color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.2); }
 .sd-btn-draw:disabled { opacity:.4; cursor:not-allowed; }
+.sd-btn-save { background:linear-gradient(135deg,#2d5a16,#3a7020); color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.2); }
+.sd-btn-save:disabled { opacity:.4; cursor:not-allowed; }
+.sd-btn-loadmap { background:#f5efe0; color:#2d5a16; border:1.5px solid #c8b88a; }
 .sd-badge { background:#2d5a16; color:#fff; border-radius:99px; padding:4px 14px; font-size:12px; font-weight:800; }
 .sd-ts { font-size:11px; color:#888; }
 .sd-cards { display:flex; flex-direction:column; gap:14px; margin-top:4px; }
@@ -661,6 +664,11 @@ tr:hover td { background: var(--brand-bg); }
     <span class="sd-badge" id="sd-count" style="display:none">0 participants</span>
     <span class="sd-ts" id="sd-ts"></span>
     <button class="sd-btn sd-btn-draw" id="sd-run-btn" onclick="runSantaDraw()" disabled>🎲 Run the Draw</button>
+  </div>
+  <div class="sd-toolbar" style="border-top:1px solid var(--border-hard);padding-top:12px;margin-top:4px;">
+    <button class="sd-btn sd-btn-save" id="sd-save-btn" onclick="saveSantaMappingToSheet()" disabled>💾 Update Secret Santa Mapping</button>
+    <button class="sd-btn sd-btn-loadmap" onclick="loadSantaMappingFromSheet()">📂 Load Secret Santa Mapping</button>
+    <span class="sd-ts" id="sd-map-ts"></span>
   </div>
   <div id="sd-notice" style="display:none;margin-bottom:14px;"></div>
   <div id="sd-status" style="font-size:13px;color:#888;margin-bottom:12px;"></div>

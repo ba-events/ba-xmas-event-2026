@@ -63,6 +63,7 @@ function doGet(e) {
   else if (action === "santaregister")  result = submitSantaRegistration(e.parameter);
   else if (action === "santacount")     result = getSantaCount();
   else if (action === "santawishes")    result = getSantaWishes();
+  else if (action === "loadmapping")    result = loadSantaMapping();
   else if (action === "hdccount")       result = getHDCCount();
   else if (action === "dinnercount")    result = getDinnerCount();
   else if (pin !== CFG.SCANNER_PIN) result = { ok: false, message: "Invalid PIN" };
@@ -70,6 +71,7 @@ function doGet(e) {
   else if (action === "checkin") result = checkinTicket(e.parameter.ticket, e.parameter.count);
   else if (action === "approve") result = approveRow(e.parameter.row);
   else if (action === "reject")  result = rejectRow(e.parameter.row);
+  else if (action === "savemapping") result = saveSantaMapping(e.parameter.pairs, pin);
   else result = { error: "Unknown action" };
 
   const json = JSON.stringify(result);
@@ -626,6 +628,83 @@ function getSantaWishes() {
       details:    String(r[8] || "").trim(),
     })).filter(w => w.parentName && w.kidName);
     return { ok: true, wishes };
+  } catch(e) {
+    return { ok: false, message: e.message };
+  }
+}
+
+function saveSantaMapping(pairsJson, pin) {
+  if (pin !== CFG.SCANNER_PIN) return { ok: false, message: "Invalid PIN" };
+  try {
+    const pairs = JSON.parse(pairsJson);
+    const ss    = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("SantaWishes");
+    if (!sheet) return { ok: false, message: "SantaWishes sheet not found" };
+    const lastRow = sheet.getLastRow();
+    if (lastRow < 2) return { ok: false, message: "No data in SantaWishes" };
+
+    // Build key → sheet row number map
+    const data = sheet.getRange(2, 1, lastRow - 1, 9).getValues();
+    const rowMap = {};
+    data.forEach((row, i) => {
+      const key = String(row[2] || "").trim().toLowerCase() + "|" + String(row[4] || "").trim().toLowerCase();
+      rowMap[key] = i + 2; // 1-indexed sheet row
+    });
+
+    const now = new Date().toISOString();
+    let updated = 0;
+    pairs.forEach(pair => {
+      const key = String(pair.giverUnit || "").trim().toLowerCase() + "|" + String(pair.giverKid || "").trim().toLowerCase();
+      const rowNum = rowMap[key];
+      if (rowNum) {
+        sheet.getRange(rowNum, 10, 1, 5).setValues([[
+          pair.recipientKidName,
+          pair.recipientCodeName,
+          pair.recipientParentName,
+          pair.recipientUnit,
+          now
+        ]]);
+        updated++;
+      }
+    });
+    return { ok: true, updated, total: pairs.length };
+  } catch(e) {
+    return { ok: false, message: e.message };
+  }
+}
+
+function loadSantaMapping() {
+  try {
+    const ss    = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("SantaWishes");
+    if (!sheet || sheet.getLastRow() < 2) return { ok: true, pairs: [], drawAt: null };
+    const data = sheet.getDataRange().getValues().slice(1);
+    const pairs = [];
+    let drawAt = null;
+    data.forEach(row => {
+      const recipientKid = String(row[9] || "").trim();
+      if (!recipientKid) return;
+      if (!drawAt) drawAt = String(row[13] || "").trim();
+      pairs.push({
+        giver: {
+          parentName: String(row[1] || "").trim(),
+          unit:       String(row[2] || "").trim(),
+          phone:      String(row[3] || "").trim(),
+          kidName:    String(row[4] || "").trim(),
+          codeName:   String(row[5] || "").trim(),
+          age:        String(row[6] || "").trim(),
+          wish:       String(row[7] || "").trim(),
+          details:    String(row[8] || "").trim(),
+        },
+        recipient: {
+          kidName:    recipientKid,
+          codeName:   String(row[10] || "").trim(),
+          parentName: String(row[11] || "").trim(),
+          unit:       String(row[12] || "").trim(),
+        }
+      });
+    });
+    return { ok: true, pairs, drawAt };
   } catch(e) {
     return { ok: false, message: e.message };
   }
