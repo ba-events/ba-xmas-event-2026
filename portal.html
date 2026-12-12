@@ -49,17 +49,17 @@ header .pin-tag { font-size: 11px; background: rgba(255,255,255,.18); border: 1p
 #cfg-wrap button { background: var(--brand); color: #fff; border: none; padding: 9px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; box-shadow: 0 2px 8px rgba(79,70,229,.3); }
 
 /* Tab nav band */
-.tab-nav { background: linear-gradient(135deg, #0f2206 0%, #1a3a0a 50%, #0f2206 100%); padding: 20px 20px 24px; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto; perspective: 800px; }
+.tab-nav { background: linear-gradient(135deg, #0f2206 0%, #1a3a0a 50%, #0f2206 100%); padding: 12px 12px 16px; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 1100px; margin: 0 auto; perspective: 800px; }
 .tab {
-  padding: 20px 10px 18px;
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 10px 6px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
   cursor: pointer; user-select: none;
-  border-radius: 14px;
+  border-radius: 10px;
   border: 1px solid rgba(255,255,255,.15);
   background: linear-gradient(160deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.06) 100%);
   backdrop-filter: blur(4px);
-  box-shadow: 0 6px 20px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
+  box-shadow: 0 4px 12px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
   transform: translateY(0) rotateX(0deg);
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
   position: relative; overflow: hidden;
@@ -124,9 +124,9 @@ header .pin-tag { font-size: 11px; background: rgba(255,255,255,.18); border: 1p
   transform: translateY(-2px) rotateX(2deg);
 }
 
-.tab .tab-icon { font-size: 30px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+.tab .tab-icon { font-size: 22px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
 .tab .tab-label {
-  font-size: 14px; font-weight: 800; text-align: center; line-height: 1.25;
+  font-size: 11px; font-weight: 800; text-align: center; line-height: 1.25;
   color: rgba(255,255,255,.75);
   letter-spacing: .3px;
   text-shadow: 0 1px 3px rgba(0,0,0,.4);
@@ -136,7 +136,7 @@ header .pin-tag { font-size: 11px; background: rgba(255,255,255,.18); border: 1p
 
 .tab .badge { display: inline-block; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; border-radius: 20px; padding: 1px 7px; box-shadow: 0 2px 6px rgba(220,38,38,.5); }
 .tab .badge.zero { background: rgba(255,255,255,.2); color: rgba(255,255,255,.6); box-shadow: none; }
-@media (max-width: 500px) { .tabs { grid-template-columns: repeat(2, 1fr); } .tab { padding: 16px 8px 14px; } .tab .tab-label { font-size: 13px; } }
+@media (max-width: 500px) { .tabs { grid-template-columns: repeat(5, 1fr); gap: 4px; } .tab { padding: 8px 4px; } .tab .tab-label { font-size: 9px; } .tab .tab-icon { font-size: 18px; } }
 
 .panel { display: none; padding: 20px; max-width: 1100px; margin: 0 auto; }
 .panel.active { display: block; }
@@ -362,11 +362,11 @@ tr:hover td { background: var(--brand-bg); }
   #cfg-wrap button { padding: 9px 14px; }
 
   /* Tab tiles */
-  .tab-nav { padding: 14px 12px 16px; }
-  .tabs { gap: 10px; grid-template-columns: repeat(2, 1fr); }
-  .tab { padding: 14px 8px 12px; gap: 6px; }
-  .tab .tab-icon { font-size: 24px; }
-  .tab .tab-label { font-size: 12px; }
+  .tab-nav { padding: 10px 8px 12px; }
+  .tabs { gap: 6px; grid-template-columns: repeat(5, 1fr); }
+  .tab { padding: 10px 4px 8px; gap: 4px; }
+  .tab .tab-icon { font-size: 20px; }
+  .tab .tab-label { font-size: 10px; }
 
   /* Panels */
   .panel { padding: 12px 12px 20px; }
