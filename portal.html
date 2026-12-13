@@ -834,6 +834,16 @@ function updateStats(s) {
   const parseAmt = r => { const m = String(r.payUrl||"").match(/₹([\d,]+)/); return m ? parseInt(m[1].replace(/,/g,""),10) : 0; };
   const approvedAmount = approvedRows.reduce((sum,r) => sum + parseAmt(r), 0);
   set("sa-amount", "₹" + approvedAmount.toLocaleString("en-IN"));
+
+  // Food options tile
+  const apprNvAdults = approvedRows.reduce((s,r) => s + (Number(r.adultsNv)||0), 0);
+  const apprVgAdults = approvedRows.reduce((s,r) => s + (Number(r.adultsVg)||0), 0);
+  const nvKids = Math.ceil(approvedKids / 2);
+  const vgKids = Math.floor(approvedKids / 2);
+  set("sf-nv",     apprNvAdults + nvKids);
+  set("sf-nv-sub", apprNvAdults + " adults + " + nvKids + " kids");
+  set("sf-vg",     apprVgAdults + vgKids);
+  set("sf-vg-sub", apprVgAdults + " adults + " + vgKids + " kids");
   set("sc-in",     (c.CHECKED_IN||0) + (c.PARTIAL||0));
   set("sc-rem",    c.APPROVED   || 0);
   set("sc-people", (s.checkedAdults||0) + (s.checkedKids||0));
