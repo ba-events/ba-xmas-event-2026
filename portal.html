@@ -149,6 +149,11 @@ header .pin-tag { font-size: 11px; background: rgba(255,255,255,.18); border: 1p
 .stat.approved::before { background: linear-gradient(90deg, #4f46e5, #818cf8); }
 .stat.checkin::before  { background: linear-gradient(90deg, #16a34a, #4ade80); }
 .stat.people::before   { background: linear-gradient(90deg, #ea580c, #fb923c); }
+.stat.food::before     { background: linear-gradient(90deg, #c0392b 0%, #e53935 45%, #16a34a 55%, #22c55e 100%); }
+.stat.food .food-inner { display:flex; justify-content:space-around; align-items:flex-start; gap:6px; margin-top:4px; }
+.stat.food .food-col   { text-align:center; flex:1; }
+.stat.food .food-div   { width:1px; background:#e5e7eb; align-self:stretch; margin:4px 0; }
+.stat.food .food-tag   { font-size:10px; font-weight:800; letter-spacing:.3px; text-transform:uppercase; margin-top:2px; }
 .stat .n { font-size: 28px; font-weight: 800; }
 .stat .l { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
 .stat-sub { font-size: 11px; color: var(--gray); margin-top: 5px; font-weight: 600; }
@@ -497,6 +502,23 @@ tr:hover td { background: var(--brand-bg); }
     <div class="stat pending">  <div class="n" id="s-pend-guests">–</div> <div class="l">Guests yet to approve</div><div class="stat-sub" id="s-pend-split">– adults · – kids</div></div>
     <div class="stat people">   <div class="n" id="s-people">–</div>   <div class="l">Guests approved</div><div class="stat-sub" id="s-appr-split">– adults · – kids</div></div>
     <div class="stat approved">  <div class="n" id="sa-amount" style="font-size:20px">–</div><div class="l">Amount collected</div><div class="stat-sub" style="color:var(--brand)">approved only</div></div>
+    <div class="stat food">
+      <div class="l" style="margin-bottom:6px;">Food Options</div>
+      <div class="food-inner">
+        <div class="food-col">
+          <div class="n" id="sf-nv" style="color:#c0392b;">–</div>
+          <div class="food-tag" style="color:#c0392b;">🍗 Non-Veg</div>
+          <div class="stat-sub" id="sf-nv-sub">– + –</div>
+        </div>
+        <div class="food-div"></div>
+        <div class="food-col">
+          <div class="n" id="sf-vg" style="color:#16a34a;">–</div>
+          <div class="food-tag" style="color:#16a34a;">🥗 Veg</div>
+          <div class="stat-sub" id="sf-vg-sub">– + –</div>
+        </div>
+      </div>
+      <div class="stat-sub" style="margin-top:6px;">approved · kids split ÷2</div>
+    </div>
   </div>
   <div class="unit-stats-row" style="grid-template-columns:1fr">
     <div class="unit-stat">
