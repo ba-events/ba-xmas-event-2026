@@ -679,12 +679,25 @@ function loadSantaMapping() {
     const sheet = ss.getSheetByName("SantaWishes");
     if (!sheet || sheet.getLastRow() < 2) return { ok: true, pairs: [], drawAt: null };
     const data = sheet.getDataRange().getValues().slice(1);
+    // Build wish/details lookup keyed by unit|kidName for cross-referencing recipients
+    const wishLookup = {};
+    data.forEach(row => {
+      const k = String(row[2] || "").trim().toLowerCase() + "|" + String(row[4] || "").trim().toLowerCase();
+      if (k !== "|") wishLookup[k] = {
+        wish:    String(row[7] || "").trim(),
+        details: String(row[8] || "").trim(),
+      };
+    });
+
     const pairs = [];
     let drawAt = null;
     data.forEach(row => {
-      const recipientKid = String(row[9] || "").trim();
+      const recipientKid  = String(row[9]  || "").trim();
+      const recipientUnit = String(row[12] || "").trim();
       if (!recipientKid) return;
       if (!drawAt) drawAt = String(row[13] || "").trim();
+      const rKey    = recipientUnit.toLowerCase() + "|" + recipientKid.toLowerCase();
+      const rWish   = wishLookup[rKey] || {};
       pairs.push({
         giver: {
           parentName: String(row[1] || "").trim(),
@@ -700,7 +713,9 @@ function loadSantaMapping() {
           kidName:    recipientKid,
           codeName:   String(row[10] || "").trim(),
           parentName: String(row[11] || "").trim(),
-          unit:       String(row[12] || "").trim(),
+          unit:       recipientUnit,
+          wish:       rWish.wish    || "",
+          details:    rWish.details || "",
         }
       });
     });
