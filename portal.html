@@ -517,7 +517,7 @@ tr:hover td { background: var(--brand-bg); }
           <div class="stat-sub" id="sf-vg-sub">– + –</div>
         </div>
       </div>
-      <div class="stat-sub" style="margin-top:6px;">approved · kids split ÷2</div>
+      <div class="stat-sub" style="margin-top:6px;">approved · kids count ÷2</div>
     </div>
   </div>
   <div class="unit-stats-row" style="grid-template-columns:1fr">
@@ -838,12 +838,14 @@ function updateStats(s) {
   // Food options tile
   const apprNvAdults = approvedRows.reduce((s,r) => s + (Number(r.adultsNv)||0), 0);
   const apprVgAdults = approvedRows.reduce((s,r) => s + (Number(r.adultsVg)||0), 0);
-  const nvKids = Math.ceil(approvedKids / 2);
-  const vgKids = Math.floor(approvedKids / 2);
+  const apprNvKids   = approvedRows.reduce((s,r) => s + (Number(r.kidsNv)||0), 0);
+  const apprVgKids   = approvedRows.reduce((s,r) => s + (Number(r.kidsVg)||0), 0);
+  const nvKids = Math.round(apprNvKids / 2);
+  const vgKids = Math.round(apprVgKids / 2);
   set("sf-nv",     apprNvAdults + nvKids);
-  set("sf-nv-sub", apprNvAdults + " adults + " + nvKids + " kids");
+  set("sf-nv-sub", apprNvAdults + " adults + " + nvKids + " kids (÷2)");
   set("sf-vg",     apprVgAdults + vgKids);
-  set("sf-vg-sub", apprVgAdults + " adults + " + vgKids + " kids");
+  set("sf-vg-sub", apprVgAdults + " adults + " + vgKids + " kids (÷2)");
   set("sc-in",     (c.CHECKED_IN||0) + (c.PARTIAL||0));
   set("sc-rem",    c.APPROVED   || 0);
   set("sc-people", (s.checkedAdults||0) + (s.checkedKids||0));
