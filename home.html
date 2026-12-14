@@ -1243,9 +1243,10 @@ function launchConfetti() {
 
 // ── Family count (story aside badge) ─────────────────
 function loadFamilyWall() {
-  jsonp({action:"list"},{silent:true}).then(data => {
-    if (!data || !data.rows) return;
-    const count = data.rows.filter(r=>r.status!=="REJECTED").length;
+  jsonp({action:"stats"},{silent:true}).then(data => {
+    if (!data || !data.counts) return;
+    const c = data.counts;
+    const count = (c.APPROVED||0) + (c.CHECKED_IN||0) + (c.PARTIAL||0);
     const el = document.getElementById("wall-count");
     if (el) el.textContent = count + " families";
   });
