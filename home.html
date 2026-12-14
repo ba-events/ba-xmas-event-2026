@@ -1242,13 +1242,19 @@ function launchConfetti() {
 }
 
 // ── Family count (story aside badge) ─────────────────
-function loadFamilyWall() {
+function loadFamilyWall(attempt) {
+  attempt = attempt || 1;
   jsonp({action:"stats"},{silent:true}).then(data => {
-    if (!data || !data.counts) return;
-    const c = data.counts;
-    const count = (c.APPROVED||0) + (c.CHECKED_IN||0) + (c.PARTIAL||0);
     const el = document.getElementById("wall-count");
-    if (el) el.textContent = count + " families";
+    if (!el) return;
+    if (data && data.counts) {
+      const c = data.counts;
+      const count = (c.APPROVED||0) + (c.CHECKED_IN||0) + (c.PARTIAL||0);
+      el.textContent = count + " families";
+    } else if (attempt < 4) {
+      // GAS cold-start: retry with backoff (3s, 6s, 12s)
+      setTimeout(() => loadFamilyWall(attempt + 1), attempt * 3000);
+    }
   });
 }
 
