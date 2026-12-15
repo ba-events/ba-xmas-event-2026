@@ -202,9 +202,9 @@
     .reg-earlier-toggle::-webkit-details-marker { display:none; }
     .reg-earlier-toggle::after { content:"▾"; font-size:16px; transition:transform .2s; }
     .reg-earlier[open] .reg-earlier-toggle::after { transform:rotate(-180deg); }
-    .reg-earlier .reg-date-hd:first-child { margin-top:0; }
-    .reg-earlier .reg-date-hd { margin:0 -18px; }
-    .reg-earlier-body { padding:0 0 4px; }
+    .reg-earlier-body { padding:4px 18px 12px; display:flex; flex-direction:column; gap:10px; }
+    .reg-earlier-body .reg-date-hd { margin:8px -18px 0; }
+    .reg-earlier-body .reg-date-hd:first-child { margin-top:0; }
   </style>
 </head>
 <body>
