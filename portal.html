@@ -1619,6 +1619,15 @@ function sendSantaWa(idx) {
   const url   = 'https://api.whatsapp.com/send?phone=' + intl + '&text=' + encodeURIComponent(msg);
   openWhatsApp(url);
 }
+
+function sendRevealWa(idx) {
+  const giver = sdPairs[idx].giver;
+  const msg   = waRevealMessage(giver, sdPairs[idx].recipient);
+  const phone = String(giver.phone || '').replace(/\D/g, '');
+  const intl  = phone.length === 10 ? '91' + phone : phone;
+  const url   = 'https://api.whatsapp.com/send?phone=' + intl + '&text=' + encodeURIComponent(msg);
+  openWhatsApp(url);
+}
 </script>
 </body>
 </html>
