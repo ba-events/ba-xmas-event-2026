@@ -1187,17 +1187,20 @@ function sort(f) { sortAsc = sortField===f ? !sortAsc : true; sortField=f; rende
 function verifyPin() {
   const entered = document.getElementById("pin-input").value.trim();
   if (!entered) return;
+  document.getElementById("pin-error").style.display = "none";
   api({ action:"lookup", ticket:"PING", pin:entered }).then(data => {
     if (data && data.message === "Invalid PIN") {
+      document.getElementById("pin-error").textContent = "Incorrect PIN. Try again.";
       document.getElementById("pin-error").style.display = "block";
       document.getElementById("pin-input").value = "";
+      document.getElementById("pin-input").focus();
       return;
     }
     SCANNER_PIN = entered;
     localStorage.setItem("scanner_pin", SCANNER_PIN);
-    document.getElementById("pin-screen").style.display    = "none";
-    document.getElementById("scanner-wrap").style.display  = "block";
-    document.getElementById("hdr-pin").style.display       = "inline-block";
+    document.getElementById("pin-screen").style.display   = "none";
+    document.getElementById("scanner-wrap").style.display = "block";
+    document.getElementById("hdr-pin").style.display      = "inline-block";
   });
 }
 
@@ -1242,7 +1245,7 @@ async function doLookup(ticketId) {
   document.getElementById("manual").value = ticketId;
   const data = await api({ action:"lookup", ticket:ticketId, pin:SCANNER_PIN });
   if (!data) return;
-  if (!data.ok && data.message === "Invalid PIN") { toast("PIN error — re-enter PIN"); return; }
+  if (!data.ok && data.message === "Invalid PIN") { resetScannerPin("PIN rejected — please re-enter"); return; }
   if (data.duplicate || (!data.ok && !data.lookup)) { beep(false); showResult(data, ticketId); return; }
   if (data.remaining === 0 || data.status === "CHECKED_IN") { beep(false); showResult({ok:false,duplicate:true,...data}, ticketId); return; }
   pendingTicket    = ticketId;
@@ -1259,9 +1262,24 @@ async function confirmCheckin() {
   closeModal();
   const data = await api({ action:"checkin", ticket:pendingTicket, count:countNow, pin:SCANNER_PIN });
   if (!data) return;
+  if (!data.ok && data.message === "Invalid PIN") { resetScannerPin("PIN rejected — please re-enter"); return; }
   showResult(data, pendingTicket);
   if (data.ok) { beep(true); addLog(data); loadAll(); }
   else beep(false);
+}
+
+function resetScannerPin(msg) {
+  SCANNER_PIN = "";
+  localStorage.removeItem("scanner_pin");
+  if (scanner && scanning) stopCam();
+  document.getElementById("scanner-wrap").style.display = "none";
+  document.getElementById("pin-screen").style.display   = "block";
+  document.getElementById("hdr-pin").style.display      = "none";
+  const errEl = document.getElementById("pin-error");
+  errEl.textContent = msg || "Incorrect PIN. Try again.";
+  errEl.style.display = "block";
+  document.getElementById("pin-input").value = "";
+  document.getElementById("pin-input").focus();
 }
 
 function adj(delta) {
