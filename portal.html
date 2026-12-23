@@ -826,7 +826,7 @@ function updateStats(s) {
   set("s-pend-guests", pendingAdults + pendingKids);
   set("s-pend-split",  pendingAdults + " adults · " + pendingKids + " kids");
 
-  const approvedRows   = allRows.filter(r => r.status === "APPROVED");
+  const approvedRows   = allRows.filter(r => ["APPROVED","PARTIAL","CHECKED_IN"].includes(r.status));
   const approvedAdults = approvedRows.reduce((sum,r) => sum+(Number(r.adults)||0), 0);
   const approvedKids   = approvedRows.reduce((sum,r) => sum+(Number(r.kids)||0), 0);
   set("s-people",     approvedAdults + approvedKids);
